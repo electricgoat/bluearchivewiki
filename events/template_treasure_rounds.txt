@@ -1,8 +1,11 @@
 This minigame is similar to the Inventory Management seasons of [[Events/Mini_Event/SCHALE_Settlement_Task_with_General_Student_Council|SCHALE Settlement Task with General Student Council]] mini-event. Players must reveal hidden treasures on a {{rounds[0]['TreasureRoundSize'][0]}}x{{rounds[0]['TreasureRoundSize'][1]}}-tile board. 
-Revealing any tile costs {{wiki_price}} and rewards {{wiki_cell_reward}}. Treasure rewards are obtained once all tiles of that treasure are revealed. Players can choose to advance to the next board after at least one treasure has been fully revealed; though Round 7+ rewards are substantially lower, so moving on before all/most of the board treasures are revealed is not advised.
+Revealing any tile costs {{wiki_price}} and rewards {{wiki_cell_reward}}. Treasure rewards are obtained once all tiles of that treasure are revealed. Players can choose to advance to the next board after at least one treasure has been fully revealed; though Round {{loop_round}}+ rewards are substantially lower, so moving on before all/most of the board treasures are revealed is not advised.
+{% if certain_open_price %}
+{% if rounds[0]['CertainOpenChargeCount'] == 1 %}Each empty tile revealed stores{% else %}Every {{rounds[0]['CertainOpenChargeCount']}} empty tiles revealed give{% endif %} a '''Certain Open''' (確定オープン). Using one still costs {{certain_open_price}}, but is guaranteed to reveal the tile of a treasure. Tiles of unrevealed treasures are prioritized; if all treasures on the board were revealed, hidden tiles of known treasures will be chosen. Smallest treasures will be chosen first whenever possible. Certain Opens left over are lost when advancing to the next board.
+{% endif -%}
 <tabber>
 {% for round in rounds -%}
-Round {{round['TreasureRound']}}=
+Round {{round['TreasureRound']}}{{'+' if round['TreasureRound'] == loop_round}}=
 {| class="wikitable"
 ! colspan="2" | Item
 !Size

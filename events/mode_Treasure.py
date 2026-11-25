@@ -41,20 +41,25 @@ def treasure_name(ctx: EventContext, treasure: dict) -> str:
     return localization.get('En') or localization.get('Jp') or treasure['LocalizeCodeID']
 
 
+def goods_price(ctx: EventContext, rounds: list[dict], field: str) -> str:
+    """Card with the price of the goods, if all rounds have the same."""
+    goods_ids = {x[field] for x in rounds}
+    if len(goods_ids) > 1: return 'varies depending on round'
+    goods = ctx.data.goods[goods_ids.pop()]
+    return ctx.wiki_card('Item', goods['ConsumeParcelId'][0], quantity = goods['ConsumeParcelAmount'][0])
+
+
 def get_mode_treasure(ctx: EventContext, season_id: int) -> str:
     data = ctx.data
     wikitext = {'title':'===Inventory Management===', 'rounds':''}
+    treasure = data.event_content_treasure[season_id]
 
     rounds = [dict(x) for x in sorted(data.event_content_treasure_round[season_id], key=lambda x: x['TreasureRound'])]
     for round in rounds:
         round['treasures'] = [parse_treasure(ctx, data.event_content_treasure_reward[x]) for x in round['RewardID']]
 
-    cost_goods_ids = [x['CellCheckGoodsId'] for x in rounds]
-    if len(set(cost_goods_ids)) == 1: #all rounds cost the same
-        cost_good = data.goods[cost_goods_ids[0]]
-        wiki_price = ctx.wiki_card('Item', cost_good['ConsumeParcelId'][0], quantity = cost_good['ConsumeParcelAmount'][0])
-    else:
-        wiki_price = 'varies depending on round'
+    wiki_price = goods_price(ctx, rounds, 'CellCheckGoodsId')
+    certain_open_price = goods_price(ctx, rounds, 'CertainOpenGoodsId') if treasure['IsCertainOpen'] else None
 
     cell_reward_ids = [x['CellRewardId'] for x in rounds]
     if len(set(cell_reward_ids)) == 1: #all rounds have the same cell reveal reward
@@ -65,6 +70,6 @@ def get_mode_treasure(ctx: EventContext, season_id: int) -> str:
         wiki_cell_reward = 'varies depending on round'
 
     template = env.get_template('template_treasure_rounds.txt')
-    wikitext['rounds'] = template.render(rounds=rounds, wiki_price=wiki_price, wiki_cell_reward=wiki_cell_reward)
+    wikitext['rounds'] = template.render(rounds=rounds, loop_round=treasure['LoopRound'], wiki_price=wiki_price, wiki_cell_reward=wiki_cell_reward, certain_open_price=certain_open_price)
 
     return '\n'.join(wikitext.values()) + '\n'
