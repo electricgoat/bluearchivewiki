@@ -51,6 +51,7 @@ CLUBS = {
             'FoxSquad': "FOX Squad",
             'DivingClub': 'Diving Club',
             'Class183': 'Spec Ops No. 183',
+            'AssemblyOfArts': 'Assembly of Arts',
             'EmptyClub': 'no club'
 }
 
@@ -61,7 +62,7 @@ SCHOOLS = {
 
 
 # Oopart families, keyed by the id of their N tier item. Each family occupies one decade of item ids,
-# N to SSR (110 Phaistos Disc Piece, 111 Broken Phaistos Disc, 112 Damaged, 113 Intact)
+# N to SSR (110 Phaistos Disc Piece, 111 Broken Phaistos Disc, 112 Damaged, 113 Intact), named as the wiki's items name them
 OOPARTS = {
     100: 'Nebra Sky Disk',
     110: 'Phaistos Disc',
@@ -73,6 +74,16 @@ OOPARTS = {
     170: 'Antikythera Mechanism',
     180: 'Voynich Manuscript',
     190: 'Crystal Haniwa',
+    200: 'Totem Pole',
+    210: 'Ancient Battery',
+    220: 'Golden Fleece',
+    230: 'Okiku Doll',
+    240: 'Disco Colgante',
+    250: 'Atlantis Medal',
+    260: 'Roman Dodecahedron',
+    270: 'Quimbaya Relic',
+    280: 'Istanbul Rocket',
+    290: 'Mystery Stone',
 }
 
 

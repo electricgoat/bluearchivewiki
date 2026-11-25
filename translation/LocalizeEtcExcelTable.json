@@ -18228,6 +18228,265 @@
             "NameEn": "Odyssey Cruise Furniture Raffle Box",
             "DescriptionJp": "使用時、オデュッセイアクルーズシリーズの家具の中から、一つを同じ確率で獲得することができる抽選ボックス。",
             "DescriptionEn": "When used, this lottery box gives you one random piece of furniture from the Odyssey Cruise set."
+        },
+        {
+            "Key": 3854575272,
+            "NameJp": "マルチゲーム機",
+            "NameEn": "Multigame Arcade Cabinet",
+            "DescriptionJp": "色々なゲームを楽しめるアーケード筐体。カフェに置いてプレイすることができる。",
+            "DescriptionEn": "An arcade cabinet loaded with a variety of games. It can be placed in the café for students to play."
+        },
+        {
+            "Key": 3759266899,
+            "NameJp": "評議会長専用椅子",
+            "NameEn": "Assembly of Arts President's Chair",
+            "DescriptionJp": "芸術評議会長専用の高級椅子。なぜかビッグブラザーのぬいぐるみが一緒に置かれている。",
+            "DescriptionEn": "A luxurious chair reserved exclusively for the Assembly of Arts President. For some reason, a Big Brother plushie has been placed beside it."
+        },
+        {
+            "Key": 2816175822,
+            "NameJp": "無垢材の花台",
+            "NameEn": "Solid-Wood Flower Stand",
+            "DescriptionJp": "花の手入れに最適な無垢材の花台。花を生けたら飾ってみるのも良いだろう。",
+            "DescriptionEn": "A solid-wood flower stand, perfect for tending to flowers. It would also make a lovely display for a flower arrangement."
+        },
+        {
+            "Key": 3460701499,
+            "NameJp": "図書委員会のお布団セット",
+            "NameEn": "Library Committee Futon Set",
+            "DescriptionJp": "図書委員会の当番用に用意されたふかふかの寝具。健康のため、こまめに天日干しをしてホコリを払うことが大事。",
+            "DescriptionEn": "A fluffy bedding set prepared for students on Library Committee duty. For the sake of your health, it's important to air it out in the sun regularly and shake off the dust."
+        },
+        {
+            "Key": 2748964173,
+            "NameJp": "マナミの神名文字",
+            "NameEn": "Manami's Eleph",
+            "DescriptionJp": "マナミの神秘が詰まった神名文字。",
+            "DescriptionEn": "The mystical Eleph of Manami."
+        },
+        {
+            "Key": 3545590838,
+            "NameJp": "ウララの神名文字",
+            "NameEn": "Urara's Eleph",
+            "DescriptionJp": "ウララの神秘が詰まった神名文字。",
+            "DescriptionEn": "The mystical Eleph of Urara."
+        },
+        {
+            "Key": 2846958422,
+            "NameJp": "ワイルドハントの印章",
+            "NameEn": "Wildhunt Seal",
+            "DescriptionJp": "芸術評議会発行の印章。ワイルドハントの紋章が刻まれている。",
+            "DescriptionEn": "A seal issued by the Assembly of Arts, engraved with the Wildhunt crest."
+        },
+        {
+            "Key": 311687197,
+            "NameJp": "マナミの特別交換券",
+            "NameEn": "Manami's Special Exchange Ticket",
+            "DescriptionJp": "マナミ指定の特別な交換券。彼女いわく、これにも思い出が詰まっているとのこと。",
+            "DescriptionEn": "A special exchange ticket selected by Manami. According to her, this too is filled with memories."
+        },
+        {
+            "Key": 185105363,
+            "NameJp": "高価な薔薇",
+            "NameEn": "Expensive Rose",
+            "DescriptionJp": "ウララの好きなバラの花。トゲがあるので気をつけよう。",
+            "DescriptionEn": "A rose of the kind Urara likes. Watch out for its thorns."
+        },
+        {
+            "Key": 664234617,
+            "NameJp": "カノンの手帳",
+            "NameEn": "Kanon's Notebook",
+            "DescriptionJp": "カノンの記録が詰まった手帳。些細なことまで書いてある。",
+            "DescriptionEn": "A notebook filled with Kanon's records. Even the most trivial details are written down."
+        },
+        {
+            "Key": 1091898821,
+            "NameKr": "춤추는 예술",
+            "DescriptionKr": "춤추는 예술 이벤트에서 획득 가능",
+            "NameJp": "踊らされし芸術",
+            "DescriptionJp": "踊らされし芸術イベントにて獲得可能",
+            "NameEn": "Art of Manipulation",
+            "DescriptionEn": "Earn from Art of Manipulation"
+        },
+        {
+            "Key": 3472329169,
+            "NameKr": "슈팅 미니게임 기록 갱신!",
+            "DescriptionKr": "슈팅 미니게임 점수 150만점 이상 달성",
+            "NameJp": "シューティングゲーム記録更新！",
+            "DescriptionJp": "シューティングゲームでスコア1500000点達成",
+            "NameEn": "New Shooting Game Record!",
+            "DescriptionEn": "Reach a score of 1,500,000 in the Shooting Game"
+        },
+        {
+            "Key": 3165430883,
+            "NameKr": "슈팅 미니게임 기록 갱신!",
+            "DescriptionKr": "슈팅 미니게임 점수 300만점 이상 달성",
+            "NameJp": "シューティングゲーム記録更新！",
+            "DescriptionJp": "シューティングゲームでスコア3000000点達成",
+            "NameEn": "New Shooting Game Record!",
+            "DescriptionEn": "Reach a score of 3,000,000 in the Shooting Game"
+        },
+        {
+            "Key": 3900044165,
+            "NameKr": "슈팅 미니게임 기록 갱신!",
+            "DescriptionKr": "슈팅 미니게임 점수 700만점 이상 달성",
+            "NameJp": "シューティングゲーム記録更新！",
+            "DescriptionJp": "シューティングゲームでスコア7000000点達成",
+            "NameEn": "New Shooting Game Record!",
+            "DescriptionEn": "Reach a score of 7,000,000 in the Shooting Game"
+        },
+        {
+            "Key": 574783867,
+            "NameKr": "슈팅 미니게임 기록 갱신!",
+            "DescriptionKr": "슈팅 미니게임 점수 1050만점 이상 달성",
+            "NameJp": "シューティングゲーム記録更新！",
+            "DescriptionJp": "シューティングゲームでスコア10500000点達成",
+            "NameEn": "New Shooting Game Record!",
+            "DescriptionEn": "Reach a score of 10,500,000 in the Shooting Game"
+        },
+        {
+            "Key": 3294620301,
+            "NameKr": "보드 미니게임 기록 갱신!",
+            "DescriptionKr": "보드 미니게임 점수 205만점 이상 달성",
+            "NameJp": "ボードゲーム記録更新！",
+            "DescriptionJp": "ボードゲームでスコア2050000点達成",
+            "NameEn": "New Board Game Record!",
+            "DescriptionEn": "Reach a score of 2,050,000 in the Board Game"
+        },
+        {
+            "Key": 2923876995,
+            "NameKr": "보드 미니게임 기록 갱신!",
+            "DescriptionKr": "보드 미니게임 점수 380만점 이상 달성",
+            "NameJp": "ボードゲーム記録更新！",
+            "DescriptionJp": "ボードゲームでスコア3800000点達成",
+            "NameEn": "New Board Game Record!",
+            "DescriptionEn": "Reach a score of 3,800,000 in the Board Game"
+        },
+        {
+            "Key": 2475587516,
+            "NameKr": "보드 미니게임 기록 갱신!",
+            "DescriptionKr": "보드 미니게임 점수 445만점 이상 달성",
+            "NameJp": "ボードゲーム記録更新！",
+            "DescriptionJp": "ボードゲームでスコア4450000点達成",
+            "NameEn": "New Board Game Record!",
+            "DescriptionEn": "Reach a score of 4,450,000 in the Board Game"
+        },
+        {
+            "Key": 2688132624,
+            "NameKr": "보드 미니게임 기록 갱신!",
+            "DescriptionKr": "보드 미니게임 점수 490만점 이상 달성",
+            "NameJp": "ボードゲーム記録更新！",
+            "DescriptionJp": "ボードゲームでスコア4900000点達成",
+            "NameEn": "New Board Game Record!",
+            "DescriptionEn": "Reach a score of 4,900,000 in the Board Game"
+        },
+        {
+            "Key": 2274982646,
+            "NameKr": "육성 미니게임 기록 갱신!",
+            "DescriptionKr": "육성 미니게임 기록 수집 1개 이상 달성",
+            "NameJp": "育成ゲーム記録更新！",
+            "DescriptionJp": "育成ゲームで記録を1種類達成",
+            "NameEn": "New Raising Sim Record!",
+            "DescriptionEn": "Collect 1 record in the Raising Sim"
+        },
+        {
+            "Key": 2320757215,
+            "NameKr": "육성 미니게임 기록 갱신!",
+            "DescriptionKr": "육성 미니게임 기록 수집 5개 이상 달성",
+            "NameJp": "育成ゲーム記録更新！",
+            "DescriptionJp": "育成ゲームで記録を5種類達成",
+            "NameEn": "New Raising Sim Record!",
+            "DescriptionEn": "Collect 5 records in the Raising Sim"
+        },
+        {
+            "Key": 4149186905,
+            "NameKr": "육성 미니게임 기록 갱신!",
+            "DescriptionKr": "육성 미니게임 기록 수집 8개 이상 달성",
+            "NameJp": "育成ゲーム記録更新！",
+            "DescriptionJp": "育成ゲームで記録を8種類達成",
+            "NameEn": "New Raising Sim Record!",
+            "DescriptionEn": "Collect 8 records in the Raising Sim"
+        },
+        {
+            "Key": 1972364227,
+            "NameKr": "육성 미니게임 기록 갱신!",
+            "DescriptionKr": "육성 미니게임 기록 수집 10개 이상 달성",
+            "NameJp": "育成ゲーム記録更新！",
+            "DescriptionJp": "育成ゲームで記録を10種類達成",
+            "NameEn": "New Raising Sim Record!",
+            "DescriptionEn": "Collect 10 records in the Raising Sim"
+        },
+        {
+            "Key": 51099935,
+            "NameKr": "디펜스 미니게임 기록 갱신!",
+            "DescriptionKr": "디펜스 미니게임 별 획득 8개 이상 달성",
+            "NameJp": "ディフェンスゲーム記録更新！",
+            "DescriptionJp": "ディフェンスゲームでスターを8個達成",
+            "NameEn": "New Defense Game Record!",
+            "DescriptionEn": "Earn 8 stars in the Defense Game"
+        },
+        {
+            "Key": 2854521406,
+            "NameKr": "디펜스 미니게임 기록 갱신!",
+            "DescriptionKr": "디펜스 미니게임 별 획득 16개 이상 달성",
+            "NameJp": "ディフェンスゲーム記録更新！",
+            "DescriptionJp": "ディフェンスゲームでスターを16個達成",
+            "NameEn": "New Defense Game Record!",
+            "DescriptionEn": "Earn 16 stars in the Defense Game"
+        },
+        {
+            "Key": 772017401,
+            "NameKr": "디펜스 미니게임 기록 갱신!",
+            "DescriptionKr": "디펜스 미니게임 별 획득 20개 이상 달성",
+            "NameJp": "ディフェンスゲーム記録更新！",
+            "DescriptionJp": "ディフェンスゲームでスターを20個達成",
+            "NameEn": "New Defense Game Record!",
+            "DescriptionEn": "Earn 20 stars in the Defense Game"
+        },
+        {
+            "Key": 2550466915,
+            "NameKr": "디펜스 미니게임 기록 갱신!",
+            "DescriptionKr": "디펜스 미니게임 별 획득 24개 이상 달성",
+            "NameJp": "ディフェンスゲーム記録更新！",
+            "DescriptionJp": "ディフェンスゲームでスターを24個達成",
+            "NameEn": "New Defense Game Record!",
+            "DescriptionEn": "Earn 24 stars in the Defense Game"
+        },
+        {
+            "Key": 3959435880,
+            "NameKr": "이벤트 챌린지 스테이지 1 힌트",
+            "DescriptionKr": "몰려오는 적들로부터 마나미를 보호하세요. \n마나미가 Ex스킬을 사용하면 일정 시간동안 아군의 코스트 회복력이 대폭 증가합니다.",
+            "NameJp": "イベントチャレンジステージ1ヒント",
+            "DescriptionJp": "敵からマナミを守りましょう。\nマナミがEXスキルを使用すると、一定時間味方のコスト回復力が大幅に増加します。",
+            "NameEn": "Event Challenge Stage 1 Hint",
+            "DescriptionEn": "Protect Manami from the enemies.\nWhen Manami uses her EX Skill, allies' Cost Recovery significantly increases for a set duration."
+        },
+        {
+            "Key": 2533846277,
+            "NameKr": "이벤트 챌린지 스테이지 2 힌트",
+            "DescriptionKr": "적 방어 타입에 맞는 공격 타입의 학생을 편성해 전투를 진행해 보세요.",
+            "NameJp": "イベントチャレンジステージ2ヒント",
+            "DescriptionJp": "敵の防御タイプに合わせた攻撃タイプの生徒を編成して、戦闘を進めましょう。",
+            "NameEn": "Event Challenge Stage 2 Hint",
+            "DescriptionEn": "Target the enemy's Defense Type with the appropriate Attack Type to succeed."
+        },
+        {
+            "Key": 2417127269,
+            "NameKr": "이벤트 챌린지 스테이지 3 힌트",
+            "DescriptionKr": "배금의 브로커의 받는 대미지량이 크게 감소하고 받는 특효 대미지량이 크게 증가합니다.\n배금의 브로커가 한 번에 큰 피해를 받을 때마다 받는 대미지량이 증가합니다. (최대 5중첩)\n배금의 브로커가 Ex스킬로 총을 난사할 때 처음 받는 Ex스킬 공격 1회의 대미지량이 크게 증가합니다. 이때 Ex스킬로 공격해 보세요.",
+            "NameJp": "イベントチャレンジステージ3ヒント",
+            "DescriptionJp": "拝金のブローカーの被ダメージ量が大幅に減少し、被特効ダメージ量が大幅に増加します。\n拝金のブローカーが一度に大きなダメージを受けるたびに、拝金のブローカーの被ダメージ量が増加します。（最大5回重複）\n拝金のブローカーがEXスキルで銃を乱射する際、最初に受けるEXスキル攻撃1回分のダメージ量が大幅に増加します。タイミングを合わせてEXスキルで攻撃してみましょう。",
+            "NameEn": "Event Challenge Stage 3 Hint",
+            "DescriptionEn": "The Mammonist Broker takes significantly reduced damage, but significantly increased type-effective damage.\nEach time the Mammonist Broker takes a large amount of damage at once, its damage taken increases (max stacks: 5).\nWhen the Mammonist Broker sprays gunfire with its EX Skill, the first EX Skill hit it takes deals significantly increased damage. Time your EX Skills to strike at that moment."
+        },
+        {
+            "Key": 1853524328,
+            "NameKr": "이벤트 챌린지 스테이지 4 힌트",
+            "DescriptionKr": "적의 Ex스킬은 대상에게 집중 공격 효과를 부여하며, 적용된 집중 공격 효과가 많을수록 치명적인 피해를 입힙니다.\n딜러 학생이 Ex스킬을 사용하면 다른 학생의 집중 공격 효과가 제거되고, 자신에게 집중 공격 효과가 적용됩니다.\n여러 딜러의 Ex스킬을 번갈아 사용해 보스를 공략해 보세요.",
+            "NameJp": "イベントチャレンジステージ4ヒント",
+            "DescriptionJp": "敵のEXスキルは対象に集中砲火効果を付与し、その効果が多いほど致命的なダメージを与えます。\nアタッカーの生徒がEXスキルを使用すると、他の生徒の集中砲火効果が解除され、自身に集中砲火状態になります。\n複数のアタッカーのEXスキルを交互に使用して、ボスを攻略しましょう。",
+            "NameEn": "Event Challenge Stage 4 Hint",
+            "DescriptionEn": "The enemy's EX Skill applies Focused Fire to its target, and the more Focused Fire the target has, the more lethal the damage it takes.\nWhen a Dealer uses their EX Skill, Focused Fire is removed from the other students and applied to that Dealer instead.\nAlternate the EX Skills of several Dealers to take down the boss."
         }
 
 

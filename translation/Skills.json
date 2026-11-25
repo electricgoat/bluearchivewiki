@@ -7831,6 +7831,58 @@
             "GroupId": "CH0322ExtraPassive01",
             "NameEn": "Multicast",
             "DescriptionEn": "Increase Attack of all allies by $1."
+        },
+
+        {
+            "GroupId": "CH0339Ex01",
+            "NameEn": "Visual Arts",
+            "DescriptionEn": "Consume all remaining ammunition and deal $1 damage to one enemy. Afterwards, any damage dealt to that enemy by allies over the next $2 is accumulated and then dealt back to the target as Sonic-type damage. (This damage can not be critical, the total accumulated damage is capped at $3 of Manami's Attack)\nIncrease the user's Defense by $4 for $5."
+        },
+        {
+            "GroupId": "CH0339Public01",
+            "NameEn": "Black Swan Spreads Her Wings",
+            "DescriptionEn": "Reload instantly when ammunition reaches 0.\nHeal for $1 of Healing."
+        },
+        {
+            "GroupId": "CH0339Passive01",
+            "NameEn": "President's Aestetic Sense",
+            "DescriptionEn": "Increase Attack by $1 and Defense by $2."
+        },
+        {
+            "GroupId": "CH0339WeaponPassive01",
+            "NameEn": "President's Aestetic Sense +",
+            "DescriptionEn": "Increase Attack by $1 and Defense by $2. Further increases Attack by $3 and Defense by $4."
+        },
+        {
+            "GroupId": "CH0339ExtraPassive01",
+            "NameEn": "Noble Black Swan",
+            "DescriptionEn": "Increase Max HP by $1.\nWhen current HP is $2 or higher, increase Attack by $2."
+        },
+
+        {
+            "GroupId": "CH0340Ex01",
+            "NameEn": "Towards the Stage Lights",
+            "DescriptionEn": "Grant one ally Cost Over effect for $1.\nIncrease Attack by $2 for $3.\n(Cost Over: When the maximum number of students is deployed and no one has retreated, up to 5 Cost can be consumed in excess of the Cost currently held. The excess will be counted as a negative Cost.)"
+        },
+        {
+            "GroupId": "CH0340Public01",
+            "NameEn": "Blessing of the Rose",
+            "DescriptionEn": "Every $1, grant a shield of $2 Healing to one ally with the lowest HP for $3."
+        },
+        {
+            "GroupId": "CH0340Passive01",
+            "NameEn": "Sincere Heart",
+            "DescriptionEn": "Increase Healing by $1."
+        },
+        {
+            "GroupId": "CH0340WeaponPassive01",
+            "NameEn": "Sincere Heart +",
+            "DescriptionEn": "Increase Buff Duration by $1. Increase Healing by $2."
+        },
+        {
+            "GroupId": "CH0340ExtraPassive01",
+            "NameEn": "The Secret Garden",
+            "DescriptionEn": "Increase Attack of all allies by $1."
         }
 
     ]

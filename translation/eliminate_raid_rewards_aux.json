@@ -189,6 +189,16 @@
                 {"RankStart": 120001, "RankEnd": 240000, "RewardParcelType": ["Item", "Item", "Item", "Furniture", "Furniture"], "RewardParcelUniqueId": [6531, 70, 71, 100321, 100320], "RewardParcelAmount": [1, 425, 200, 1, 1]},
                 {"RankStart": 240001, "RankEnd": 0, "RewardParcelType": ["Item", "Item", "Item", "Furniture"], "RewardParcelUniqueId": [6531, 70, 71, 100320], "RewardParcelAmount": [1, 325, 150, 1]}
             ]
+        },
+        {
+            "SeasonId": 32,
+            "Version": "v1.63.384227-r86_vm4arsjw95mxfrp4m01q_2",
+            "RankingReward": [
+                {"RankStart": 1, "RankEnd": 20000, "RewardParcelType": ["Item", "Item", "Item", "Furniture", "Furniture", "Furniture", "Furniture"], "RewardParcelUniqueId": [6532, 70, 71, 100423, 100422, 100421, 100420], "RewardParcelAmount": [1, 575, 300, 1, 1, 1, 1]},
+                {"RankStart": 20001, "RankEnd": 120000, "RewardParcelType": ["Item", "Item", "Item", "Furniture", "Furniture", "Furniture"], "RewardParcelUniqueId": [6532, 70, 71, 100422, 100421, 100420], "RewardParcelAmount": [1, 500, 250, 1, 1, 1]},
+                {"RankStart": 120001, "RankEnd": 240000, "RewardParcelType": ["Item", "Item", "Item", "Furniture", "Furniture"], "RewardParcelUniqueId": [6532, 70, 71, 100421, 100420], "RewardParcelAmount": [1, 425, 200, 1, 1]},
+                {"RankStart": 240001, "RankEnd": 0, "RewardParcelType": ["Item", "Item", "Item", "Furniture"], "RewardParcelUniqueId": [6532, 70, 71, 100420], "RewardParcelAmount": [1, 325, 150, 1]}
+            ]
         }
     ]
 }

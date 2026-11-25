@@ -8,6 +8,7 @@
 {% endif -%}
 | NameEN = {{server == 'JP' and season['LocalizeTitle'].get('En') or season['LocalizeTitle'].get('EnGlobal', season['LocalizeTitle'].get('En', ''))}}
 | Promo = Event_{{season['LocalizeName'].get('En', season['EventContentId']|string ).replace(':', '').replace(' ', '_')}}.png
+| Banner = Event_Banner_{{season['OriginalEventContentId']}}_{% if server == 'GL' %}En{% else %}Jp{% endif %}.png
 | StartDate = {{season['EventContentOpenTime']}}
 | EndDate = {{season['EventContentCloseTime']}}
 | RewardExchangeStart = {{season['EventContentOpenTime']}}

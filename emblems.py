@@ -61,7 +61,7 @@ def generate():
         if emblem.category == 'Boss': 
             name = f"{emblem.name}_({bossdiff(emblem.rarity)})"
 
-        if emblem.category == 'MultiFloorRaid': 
+        if emblem.category in ('MultiFloorRaid', 'PermanentMiniGame'):
             name = f"{emblem.name}_({emblem._rarity})"
 
 

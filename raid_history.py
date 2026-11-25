@@ -6,17 +6,16 @@ for Limit Break Assault.
 python raid_history.py [-data_primary DIR] [-translation DIR]
 """
 import os
-import re
 import sys
 import json
 import argparse
 import functools
-import subprocess
 import collections
 from types import SimpleNamespace
 from datetime import datetime, timedelta, timezone
 
 from data import load_generic
+from shared.data_history import git, version_time, table
 import raid_seasons
 import eliminate_raid_seasons
 import multifloor_raid_seasons
@@ -29,45 +28,9 @@ SCORE_FIELDS = ['SeasonRewardParcelType', 'SeasonRewardParcelUniqueId', 'SeasonR
 
 JST = timezone(timedelta(hours=9))
 
-#The versions up to v1.12 were imported on 2021-12-05, so they go by the patch day their tags carry (MMDD, from v1.4 on) instead of their commit time.
-#The patches before v1.4 go by the day of the update they belong to. The undated rest is skipped: the pre-launch v0.22, and the client's own tables
-#of v1.0, v1.1 and v1.2, which are older than the patches before them
-IMPORTED = datetime(2021, 12, 6)
-EARLY_VERSIONS = {
-    'v1.0.78359-m28_1_0_1_mashiro3': '2021-02-04',
-    'v1.1.79928-m28_1_1_1':          '2021-02-25',
-    'v1.2.81489-m29_1_2_0':          '2021-03-11',
-    'v1.2.81489-m29_1_2_0_izuna':    '2021-03-11',
-    'v1.2.81489-m29_1_2_2':          '2021-03-11',
-    'v1.2.81489-m29_1_2_3':          '2021-03-11',
-    'v1.3.85633-m30_1_3_0':          '2021-03-25',
-    'v1.3.85633-m30_1_3_1':          '2021-03-25',
-}
-
-
-def git(repo: str, *args: str) -> subprocess.CompletedProcess:
-    return subprocess.run(['git', '-C', repo, *args], capture_output=True, encoding='utf8')
-
-
-def version_time(tag: str, committed: datetime) -> datetime|None:
-    """When a data version came out (UTC+9); None for the versions to skip."""
-    if committed >= IMPORTED: return committed
-    if tag in EARLY_VERSIONS: return datetime.fromisoformat(EARLY_VERSIONS[tag])
-
-    day = re.search(r'_(\d\d)(\d\d)(_|$)', tag)
-    return datetime(2021, int(day[1]), int(day[2])) if day else None
-
-
-def table(repo: str, commit: str, name: str) -> list[dict]:
-    """A table of a data version, from DB/ if the version has it there, as data.py reads the tables."""
-    for folder in ['DB', 'Excel']:
-        show = git(repo, 'show', f"{commit}:{folder}/{name}")
-        if show.returncode == 0: return json.loads(show.stdout)['DataList']
-    return []
-
 
 def history(repo: str, names: list[str]) -> list[dict]:
-    """The data versions that changed one of a mode's tables, oldest first: when each came out, its tag and its commit."""
+    """The data versions that changed one of a mode's tables, oldest first: when each came out (UTC+9), its tag and its commit."""
     versions = []
     paths = [f"{folder}/{name}" for folder in ['DB', 'Excel'] for name in names]
 

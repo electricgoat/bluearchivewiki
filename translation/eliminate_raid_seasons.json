@@ -737,6 +737,24 @@
       ],
       "challenge_difficulty": "Torment",
       "notes": ""
+    },
+    "43": {
+      "bosses": [
+        {
+          "group": "Kaitenger_Street_LightArmor",
+          "difficulty": "Torment"
+        },
+        {
+          "group": "Kaitenger_Street_ElasticArmor",
+          "difficulty": "Torment"
+        },
+        {
+          "group": "Kaitenger_Street_Unarmed",
+          "difficulty": "Insane"
+        }
+      ],
+      "challenge_difficulty": "Torment",
+      "notes": ""
     }
   },
   "gl": {
@@ -1419,6 +1437,24 @@
         {
           "group": "Binah_Outdoor_ElasticArmor",
           "difficulty": "Insane"
+        }
+      ],
+      "challenge_difficulty": "Torment",
+      "notes": ""
+    },
+    "40": {
+      "bosses": [
+        {
+          "group": "ShiroKuro_Street_LightArmor",
+          "difficulty": "Insane"
+        },
+        {
+          "group": "ShiroKuro_Street_Unarmed",
+          "difficulty": "Torment"
+        },
+        {
+          "group": "ShiroKuro_Street_ElasticArmor",
+          "difficulty": "Torment"
         }
       ],
       "challenge_difficulty": "Torment",
