@@ -42,7 +42,7 @@ def treasure_name(ctx: EventContext, treasure: dict) -> str:
 
 
 def goods_price(ctx: EventContext, rounds: list[dict], field: str) -> str:
-    """Card with the price of the goods, if all rounds have the same."""
+    """Card with the price of the goods, if all rounds have the same one."""
     goods_ids = {x[field] for x in rounds}
     if len(goods_ids) > 1: return 'varies depending on round'
     goods = ctx.data.goods[goods_ids.pop()]
