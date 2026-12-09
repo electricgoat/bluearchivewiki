@@ -7883,6 +7883,32 @@
             "GroupId": "CH0340ExtraPassive01",
             "NameEn": "The Secret Garden",
             "DescriptionEn": "Increase Attack of all allies by $1."
+        },
+
+        {
+            "GroupId": "CH0327Ex01",
+            "NameEn": "Now, for the finishing blow!",
+            "DescriptionEn": "Deal $1 damage to enemies in a circular area."
+        },
+        {
+            "GroupId": "CH0327Public01",
+            "NameEn": "Knights of Evil, move out!",
+            "DescriptionEn": "Every $1, reduce the Critical Damage Resistance of other allies within a circular area by $2 for $3, and increase Shimiko's Attack by $4 for $5."
+        },
+        {
+            "GroupId": "CH0327Passive01",
+            "NameEn": "How shall I reward you?",
+            "DescriptionEn": "Increase Critical Damage by $1."
+        },
+        {
+            "GroupId": "CH0327WeaponPassive01",
+            "NameEn": "How shall I reward you? +",
+            "DescriptionEn": "Increase Critical Damage by $1. Further increase Critical Damage by $2."
+        },
+        {
+            "GroupId": "CH0327ExtraPassive01",
+            "NameEn": "Found a plaything ♡",
+            "DescriptionEn": "When attacking medium-sized enemies, deal $1 of Attack as additional damage." 
         }
 
     ]
