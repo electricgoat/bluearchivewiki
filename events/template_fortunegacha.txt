@@ -1,4 +1,16 @@
-Each Omikuji (fortune slip) draw costs {{wiki_price}}. There is a soft modifier that increases Great Blessing chance after {{shop_params['ProbModifyStartCount']}} other draws, up to a seemingly guaranteed Great Blessing (grade {{shop_params['TargetGrade']}} reward) in {{shop_params['ProbModifyStartCount']+10}} total draws.
+{% if omikuji -%}
+Each Omikuji (fortune slip) draw costs {{wiki_price}}.
+{%- else -%}
+{{title}} is a variation of the Omikuji (fortune slip) mechanic. Each draw costs {{wiki_price}}.
+{%- endif %} There is a soft modifier that increases best grade reward chance after {{shop_params['ProbModifyStartCount']}} other draws, up to a seemingly guaranteed '''{{target.wiki_title}}''' in {{shop_params['ProbModifyStartCount']+10}} total draws.
+{% if gallery %}
+<gallery>
+{% for image in gallery -%}
+File:{{image}}.png
+{% endfor -%}
+</gallery>
+
+{% endif -%}
 <tabber>
 {% for tier in fortune_tiers -%}
 {{tier.wiki_title}} {{'%g'%(tier.total_prob / 100)}}% =
@@ -8,7 +20,7 @@ Each Omikuji (fortune slip) draw costs {{wiki_price}}. There is a soft modifier 
 !Reward
 {% for box in tier['entries'] -%}
 |-
-|{% if box['localization']['NameEn'] %}'''{{box['localization']['NameEn']}}'''
+|{% if box['name'] and box['name'] != tier.wiki_title %}'''{{box['name']}}'''
 {% endif -%}
 {{box['localization']['DescriptionEn']|nl2br}}
 |'''{{'%g'%(box.Prob / 100)}}%'''
