@@ -153,6 +153,11 @@ def generate():
     for region in ['jp', 'gl']:
         print (f"============ {region.upper()} eliminate raids ============")
         for season in known_seasons(season_data[region].eliminate_raid_season, region, now):
+            if parse_date(season['SeasonStartData']) > now and any(season[key] not in season_data[region].eliminate_raid_stage for key in BOSS_GROUPS):
+                print(f"WARNING - {region} SeasonId {season['SeasonId']} has no stages in the game data yet and will be ignored")
+                season['ignore'] = True
+                continue
+
             record = resolve_record(season, region, now)
             season['armor'] = [armor(b['group']) for b in record['bosses']]
             season['difficulty_shorthand'] = [shared.functions.difficulty_shorthand(b['difficulty']) for b in record['bosses']]

@@ -71,7 +71,7 @@ def global_seasons(seasons, seasons_gl, ranking_rewards_gl={}):
 
     for season in pairs.values() if ranking_rewards_gl else []:
         #The table has a group's brackets twice where it has two sets of rewards for the group
-        rows = ranking_rewards_gl[season['RankingRewardGroupId']]
+        rows = ranking_rewards_gl.get(season['RankingRewardGroupId'], []) #none yet for a season listed ahead of its data
         season['brackets'] = list(dict.fromkeys(tuple(ranks(x[f"RankStart{region}"], x[f"RankEnd{region}"]) for region in GLOBAL_REGIONS) for x in rows))
 
     return [x | {'global': pairs.get(x['SeasonId'])} for x in seasons]
