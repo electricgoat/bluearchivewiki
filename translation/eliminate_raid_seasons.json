@@ -755,6 +755,24 @@
       ],
       "challenge_difficulty": "Torment",
       "notes": ""
+    },
+    "44": {
+      "bosses": [
+        {
+          "group": "Binah_Street_Unarmed",
+          "difficulty": "Torment"
+        },
+        {
+          "group": "Binah_Street_ElasticArmor",
+          "difficulty": "Torment"
+        },
+        {
+          "group": "Binah_Street_HeavyArmor",
+          "difficulty": "Insane"
+        }
+      ],
+      "challenge_difficulty": "Torment",
+      "notes": ""
     }
   },
   "gl": {
@@ -1446,7 +1464,7 @@
       "bosses": [
         {
           "group": "ShiroKuro_Street_LightArmor",
-          "difficulty": "Insane"
+          "difficulty": "Torment"
         },
         {
           "group": "ShiroKuro_Street_Unarmed",
@@ -1454,7 +1472,7 @@
         },
         {
           "group": "ShiroKuro_Street_ElasticArmor",
-          "difficulty": "Torment"
+          "difficulty": "Insane"
         }
       ],
       "challenge_difficulty": "Torment",

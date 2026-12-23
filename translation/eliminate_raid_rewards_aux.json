@@ -181,6 +181,16 @@
             ]
         },
         {
+            "SeasonId": 28,
+            "Version": "v1.60.365091-r83_k0n55tzn0o0c1z0efjjy",
+            "RankingReward": [
+                {"RankStart": 1, "RankEnd": 20000, "RewardParcelType": ["Item", "Item", "Item", "Furniture", "Furniture", "Furniture", "Furniture"], "RewardParcelUniqueId": [6528, 70, 71, 100023, 100022, 100021, 100020], "RewardParcelAmount": [1, 575, 300, 1, 1, 1, 1]},
+                {"RankStart": 20001, "RankEnd": 120000, "RewardParcelType": ["Item", "Item", "Item", "Furniture", "Furniture", "Furniture"], "RewardParcelUniqueId": [6528, 70, 71, 100022, 100021, 100020], "RewardParcelAmount": [1, 500, 250, 1, 1, 1]},
+                {"RankStart": 120001, "RankEnd": 240000, "RewardParcelType": ["Item", "Item", "Item", "Furniture", "Furniture"], "RewardParcelUniqueId": [6528, 70, 71, 100021, 100020], "RewardParcelAmount": [1, 425, 200, 1, 1]},
+                {"RankStart": 240001, "RankEnd": 0, "RewardParcelType": ["Item", "Item", "Item", "Furniture"], "RewardParcelUniqueId": [6528, 70, 71, 100020], "RewardParcelAmount": [1, 325, 150, 1]}
+            ]
+        },
+        {
             "SeasonId": 31,
             "Version": "v1.62.378897-r85_kovu05g5spq0ms0cuf5b_3",
             "RankingReward": [

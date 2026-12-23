@@ -254,7 +254,8 @@
         {
             "GroupId": "HarunaEx01",
             "NameEn": "Piercing Elegance",
-            "DescriptionEn": "Deal $1 damage to enemies in a straight line. Damage decreases by $2 each time shot pierces an enemy. (Damage reduction caps at a minimum of $3 damage)"
+            "DescriptionEn": "Deal $1 damage to enemies in a straight line. Damage decreases by $2 each time shot pierces an enemy. (Damage reduction caps at a minimum of $3 damage)",
+            "AddOnLevel6": "<br>Each time shot pierces an enemy, deal $4 damage to enemies within a circular area (up to $5 times)."
         },
         {
             "GroupId": "HarunaPublic01",
@@ -957,7 +958,8 @@
         {
             "GroupId": "ShirokoEx01",
             "NameEn": "Summon Drone: Fire Support",
-            "DescriptionEn": "Deal $1 of Shiroko's Attack as damage to one enemy."
+            "DescriptionEn": "Deal $1 of Shiroko's Attack as damage to one enemy.",
+            "AddOnLevel6": "<br>If the target has Light armor, deal $2 of Shiroko's Attack as additional damage."
         },
         {
             "GroupId": "ShirokoPublic01",
@@ -987,7 +989,9 @@
         {
             "GroupId": "ChiseEx01",
             "NameEn": "This may hurt~",
-            "DescriptionEn": "Deal continuous damage in a circular area equivalent to $1 of Chise's Attack. (Duration: $2)"
+            "DescriptionEn": "Deal continuous damage in a circular area equivalent to $1 of Chise's Attack. (Duration: $2)",
+            "ReplaceOnLevel6": "Deal $1 of Chise's Attack as damage to enemies in a circular area, then deal continuous damage equivalent to $2 of Chise's Attack. (Duration: $3)",
+            "DescriptionGeneral": "Deal {{SkillValue|0~329%}} of Chise's Attack as damage to enemies in a circular area, then deal continuous damage equivalent to {{SkillValue|56~106%}} of Chise's Attack. (Duration: {{SkillValue|10 seconds}})"
         },
         {
             "GroupId": "ChisePublic01",
@@ -2034,7 +2038,12 @@
         {
             "GroupId": "CH0061Public01",
             "NameEn": "Cooperation of justice",
-            "DescriptionEn": "Every $1, increase Critical Damage of an ally with the highest Attack by $2. (Duration: $3)"
+            "DescriptionEn": "Every $1, increase Critical Damage of an ally with the highest Attack by $2. (Duration: $3 seconds)"
+        },
+        {
+            "GroupId": "CH0061GearPublic01",
+            "NameEn": "Cooperation of justice +",
+            "DescriptionEn": "Every $1, increase Critical Damage of an ally with the highest Attack by $2. (Duration: $3)\nAdditionally, Mashiro's EX skill becomes a guaranteed critical hit. (Duration: $4)"
         },
         {
             "GroupId": "CH0061Passive01",
@@ -2409,6 +2418,11 @@
             "DescriptionEn": "Every $1, deal $2 damage to the furthest targetable enemy, and reduce their Accuracy by $3 for $4."
         },
         {
+            "GroupId": "CH0140GearPublic01",
+            "NameEn": "Suppression! +",
+            "DescriptionEn": "Every $1, deal $2 damage to the furthest targetable enemy, and reduce their Accuracy by $3 for $4.\nIf there is another enemy near the target, the bullet bounces in that direction and applies the same effects once more."
+        },
+        {
             "GroupId": "CH0140Passive01",
             "NameEn": "Taking immediate action!",
             "DescriptionEn": "Increase HP by $1."
@@ -2745,7 +2759,9 @@
         {
             "GroupId": "CH0105Ex01",
             "NameEn": "Empty world",
-            "DescriptionEn": "Deal $2 damage to enemies within 7 circular areas each $1. (Duration: $3)<br>(If this skill is used again while its previous effect is still active, previous effect disappears)"
+            "DescriptionEn": "Deal $2 damage to enemies within 7 circular areas each $1. (Duration: $3)<br>(If this skill is used again while its previous effect is still active, previous effect disappears)",
+            "ReplaceOnLevel6": "Deal $2 damage to enemies within 7 circular areas each $1. (Duration: $3)<br>If this skill is used again while its previous effects are still active, their damage changes to $4 of the original.<br>(Areas of up to $5 uses stay active, after that the oldest one disappears)",
+            "DescriptionGeneral": "Deal $2 damage to enemies within 7 circular areas each $1. (Duration: $3)<br>If this skill is used again while its previous effects are still active, their damage changes to {{SkillValue|60%}} of the original.<br>(Areas of up to {{SkillValue|1~3}} uses stay active, after that the oldest one disappears)"
         },
         {
             "GroupId": "CH0105Public01",
@@ -3354,7 +3370,12 @@
         {
             "GroupId": "CH0122Public01",
             "NameEn": "How about a drink?",
-            "DescriptionEn": "Every $1, increase Attack of one other ally with  the highest Attack by $2, but decrease the Accuracy by $3. (Duration: $4)"
+            "DescriptionEn": "Every $1, increase Attack of one other ally with the highest Attack by $2, but decrease their Accuracy by $3 for $4."
+        },
+        {
+            "GroupId": "CH0122GearPublic01",
+            "NameEn": "How about a drink? +",
+            "DescriptionEn": "At the start of battle, increase Attack Speed by $1, and change basic attack projectiles to bounce at nearby enemies up to two times, dealing half the damage. (Duration: $2)\nAfterwards, every $3, increase Attack of one other ally with the highest Attack by $4, but decrease their Accuracy by $5 for $6; at the same time increase Shigure's Attack Speed by $7 and change basic attack projectiles to bounce at nearby enemies up to two times, dealing half the damage for $8."
         },
         {
             "GroupId": "CH0122Passive01",
@@ -7909,6 +7930,58 @@
             "GroupId": "CH0327ExtraPassive01",
             "NameEn": "Found a plaything ♡",
             "DescriptionEn": "When attacking medium-sized enemies, deal $1 of Attack as additional damage." 
+        },
+
+        {
+            "GroupId": "CH0358Ex01",
+            "NameEn": "How's this?",
+            "DescriptionEn": "Increase Defense Penetration by $1, increase Base Proficiency by $2, and increase Attack Speed by $3 for $4."
+        },
+        {
+            "GroupId": "CH0358Public01",
+            "NameEn": "Nikolai-san, if you please ♪",
+            "DescriptionEn": "When using an EX Skill, inflict Focus Fire on one enemy for $1. If the target has Elastic Armor, increase damage taken from effective-damage sources by $2 for $3."
+        },
+        {
+            "GroupId": "CH0358Passive01",
+            "NameEn": "Growing Strong",
+            "DescriptionEn": "Increase Defense by $1."
+        },
+        {
+            "GroupId": "CH0358WeaponPassive01",
+            "NameEn": "Growing Strong +",
+            "DescriptionEn": "Increase Debuff Duration by $1. Increase Defense by $2."
+        },
+        {
+            "GroupId": "CH0358ExtraPassive01",
+            "NameEn": "Bullets are the seeds of violence",
+            "DescriptionEn": "When attacking, there is a $1 chance to reduce target's Defense by $2 for $3. (Cooldown: $4)\nIf the target is extra-large, the Defense reduction is $5 instead." 
+        },
+
+        {
+            "GroupId": "CH0359Ex01",
+            "NameEn": "Huh? You Wanna Fight?",
+            "DescriptionEn": "Deal $1 damage to a single enemy."
+        },
+        {
+            "GroupId": "CH0359Public01",
+            "NameEn": "You need to clean up for once",
+            "DescriptionEn": "Every $1, increase Attack of the Special allies by $2 for $3."
+        },
+        {
+            "GroupId": "CH0359Passive01",
+            "NameEn": "Makabe Mami-style",
+            "DescriptionEn": "Increase Attack by $1."
+        },
+        {
+            "GroupId": "CH0359WeaponPassive01",
+            "NameEn": "Makabe Mami-style +",
+            "DescriptionEn": "Increase Critical Damage by $1. Increase Attack by $2."
+        },
+        {
+            "GroupId": "CH0359ExtraPassive01",
+            "NameEn": "No wasteful spending",
+            "DescriptionEn": "Increase Critical Damage of all allies by $1." 
         }
 
     ]
