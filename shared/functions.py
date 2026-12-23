@@ -326,29 +326,38 @@ def replace_units(text):
     return text
 
 
-def replace_statnames(stat_list):
-    list_out = []
-    if type(stat_list) == str: stat_list = [stat_list] 
-    
-    for item in stat_list:
-        item = re.sub('OppressionPower', 'CC Strength', item)
-        item = re.sub('OppressionResist', 'CC Resistance', item)        
-        
-        item = re.sub('_Base', '', item)
-        item = re.sub('Power', '', item)
-        item = re.sub('Max', '', item)
-        item = re.sub('CriticalPoint', 'Critical Rate', item)
-        item = re.sub('CriticalDamageRate', 'Critical Damage', item)
-        #item = re.sub('Point', '', item)
-        #item = re.sub('Rate', '', item)
-        item = re.sub('Normal', '', item)
-        item = re.sub('Heal', 'Healing', item)
-        item = re.sub('Speed', ' Speed', item)
-        item = re.sub('Damage', ' Damage', item)
+STAT_NAMES = {
+    #the wiki's stat table names, which StatCalc counts bonuses by
+    'AttackPower_Base': 'Attack',
+    'DefensePower_Base': 'Defense',
+    'MaxHP_Base': 'HP',
+    'HealPower_Base': 'Healing',
+    'AccuracyPoint_Base': 'Accuracy',
+    'DodgePoint_Base': 'Evasion',
+    'CriticalPoint_Base': 'Critical Rate',
+    'CriticalDamageRate_Base': 'Critical Damage',
+    'OppressionPower_Base': 'CC Strength',
+    'OppressionResist_Base': 'CC Resistance',
+    'NormalAttackSpeed_Base': 'Attack Speed',
 
-        list_out.append(item) 
-    #return([re.sub('_Base', '', item) for item in stat_list])
-    return (list_out)
+    #not in the stat table, named as in the skill texts
+    'HealRate_Base': 'Healing Dealt',
+    'DefensePenetration_Base': 'Defense Penetration',
+    'CriticalDamageResistRate_Base': 'Critical Damage Resistance',
+    'EnhanceExplosionRate_Base': 'Explosive Efficiency',
+    'EnhancePierceRate_Base': 'Piercing Efficiency',
+    'EnhanceMysticRate_Base': 'Mystic Efficiency',
+    'EnhanceSonicRate_Base': 'Sonic Efficiency',
+}
+
+
+def replace_statnames(stat_list):
+    if type(stat_list) == str: stat_list = [stat_list]
+
+    for item in stat_list:
+        if item not in STAT_NAMES: print(f'WARNING - stat {item} has no name in STAT_NAMES')
+    return [STAT_NAMES.get(item, item) for item in stat_list]
+
 
 def statcalc_replace_statname(stat_name):
     return {
