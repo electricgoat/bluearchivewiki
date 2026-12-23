@@ -130,6 +130,23 @@
 
 {% endfor -%}
 {{'}}'}}
+{{'{{'}}CharacterEngraveTable
+| MaxLevel = {{character.engrave.max_level}}
+{% for level in character.engrave.levels -%}
+{% set outer_loop = loop -%}
+{% if loop.changed(level.stage) -%}
+| StageLv{{loop.index}} = {{level.stage}}
+{% endif -%}
+| TitleLv{{loop.index}} = {{level.title}} | BonusLv{{loop.index}} = {{level.bonus}}
+{% for name, amount in level.materials -%}
+| UpgradeLv{{outer_loop.index}}_{{loop.index}}_Name = {{name}} | UpgradeLv{{outer_loop.index}}_{{loop.index}}_Amount = {{amount}}
+{% endfor -%}
+{% if level.quote_en -%}
+| QuoteLv{{loop.index}} = {{level.quote_en}}
+| QuoteJPLv{{loop.index}} = {{level.quote_jp}}
+{% endif -%}
+{% endfor -%}
+{{'}}'}}
 ===Skills===
 {%- set skill = character.ex_skill %}{% set show_materials = true %}
 {% include "templates/template_skilltable_ex.txt" %}

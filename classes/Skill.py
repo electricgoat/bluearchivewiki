@@ -123,6 +123,9 @@ class Skill(object):
             return text_en.replace("\n",'<br>')
         
 
+        #tooltips of an EX skill level up with it
+        ex_max_level = max_level if show_skill_slot == 'EX' else 5
+
         additional_tooltip = []
         additional_skill_group_ids = []
         form_conversion_prefixes = set()
@@ -130,7 +133,7 @@ class Skill(object):
             #print(f"group_id {group_id} has additional tooltips group: {group[0]['AdditionalToolTipId']} at max_level {max_level}")
             for add_tooltip in data.skill_additional_tooltip[group[0]['AdditionalToolTipId']]:
                 additional_group_id = add_tooltip['AdditionalSkillGroupId']
-                add_max_level = (add_tooltip['ShowSkillSlot'].upper() == 'EX' or show_skill_slot == 'EX') and 5 or 10
+                add_max_level = (add_tooltip['ShowSkillSlot'].upper() == 'EX' or show_skill_slot == 'EX') and ex_max_level or 10
                 additional_tooltip.append(Skill.from_data(additional_group_id, data, max_level=add_max_level ,show_skill_slot=add_tooltip['ShowSkillSlot']))
                 additional_skill_group_ids.append(additional_group_id)
 
@@ -150,7 +153,7 @@ class Skill(object):
                     and sibling_group_id not in additional_skill_group_ids
                     and any(re.fullmatch(re.escape(prefix) + r'\d+', sibling_group_id) for prefix in form_conversion_prefixes)
                 ):
-                    additional_tooltip.append(Skill.from_data(sibling_group_id, data, max_level=5, show_skill_slot='Ex'))
+                    additional_tooltip.append(Skill.from_data(sibling_group_id, data, max_level=ex_max_level, show_skill_slot='Ex'))
                     additional_skill_group_ids.append(sibling_group_id)
 
 
@@ -160,12 +163,12 @@ class Skill(object):
             #print(f"group_id {group_id} has a Select EX tooltips group: {group[0]['SelectExSkillToolTipId']} at max_level {max_level}")
             for add_tooltip in data.skill_select_ex_tooltip[group[0]['SelectExSkillToolTipId']]:
                 selectable_ex_skill_groups_added += [add_tooltip['SelectableExSkillGroupId']]
-                select_ex_tooltip.append(Skill.from_data(add_tooltip['SelectableExSkillGroupId'], data, max_level=5, show_skill_slot='EX'))
+                select_ex_tooltip.append(Skill.from_data(add_tooltip['SelectableExSkillGroupId'], data, max_level=ex_max_level, show_skill_slot='EX'))
             
             for skill in data.skills.values():
                 if skill['Level']==1 and skill['GroupId'].startswith(selectable_ex_skill_groups_added[0][:-1]) and skill['GroupId'] not in selectable_ex_skill_groups_added:
                     #print(f'Adding missing Select EX tooltip for {skill["GroupId"]}')
-                    select_ex_tooltip.append(Skill.from_data(skill["GroupId"], data, max_level=5, show_skill_slot='EX'))
+                    select_ex_tooltip.append(Skill.from_data(skill["GroupId"], data, max_level=ex_max_level, show_skill_slot='EX'))
 
                 
 

@@ -265,7 +265,8 @@ def purge(titles, forcelinkupdate = False):
 
 
 def update_template(page_name, template_names, wikitext):
-    """Replaces every instance of the templates, paired by order with the generated ones"""
+    """Replaces every instance of the templates, paired by order with the generated ones.
+    A template the page lacks is added after the template it directly follows in the generated page"""
     assert site is not None
 
     text = site('parse', page=page_name, prop='wikitext')
@@ -276,11 +277,19 @@ def update_template(page_name, template_names, wikitext):
     replacements, updated = [], []
     for template_name in template_names:
         old = [template for template in templates_old if template.name.strip() == template_name]
-        new = [str(template) for template in templates_new if template.name.strip() == template_name]
+        new = [template for template in templates_new if template.name.strip() == template_name]
+        if not old and len(new) == 1:
+            start = new[0].span[0]
+            previous = [template for template in templates_new if template.span[1] == len(wikitext[:start].rstrip())]
+            anchor = [template for template in templates_old if previous and template.name.strip() == previous[0].name.strip()]
+            if len(anchor) == 1:
+                replacements.append(((anchor[0].span[1], anchor[0].span[1]), wikitext[previous[0].span[1]:start] + str(new[0])))
+                updated.append(template_name)
+                continue
         if not new or len(old) != len(new):
             print (f'Unable to pair {template_name} templates: {len(old)} on the page, {len(new)} generated')
             continue
-        changed = [(template_old.span, template_new) for template_old, template_new in zip(old, new) if str(template_old) != template_new]
+        changed = [(template_old.span, str(template_new)) for template_old, template_new in zip(old, new) if str(template_old) != str(template_new)]
         if changed: updated.append(template_name)
         replacements += changed
 

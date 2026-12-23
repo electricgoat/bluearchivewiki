@@ -85,7 +85,9 @@ def get_recipe_materials(recipe_id, data):
     for type_, id, amount in ingredients:
         if type_ == 'Item':
             #yield data.etc_localization[data.items[id]['LocalizeEtcId']]['NameEn'], data.items[id]['Icon'].rsplit('/', 1)[-1], amount
-            yield data.etc_localization[data.items[id]['LocalizeEtcId']]['NameEn'], amount
+            localization = data.etc_localization[data.items[id]['LocalizeEtcId']]
+            if not localization.get('NameEn'): print(f"Missing item translation {localization['NameJp']}, LocalizeEtcId {data.items[id]['LocalizeEtcId']}")
+            yield localization.get('NameEn') or localization['NameJp'], amount
         elif type_ == 'Currency':
             #yield data.translated_currencies[id]['NameEn'], data.currencies[id]['Icon'].rsplit('/', 1)[-1], amount
             yield data.translated_currencies[id]['NameEn'], amount

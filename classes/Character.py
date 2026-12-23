@@ -6,6 +6,7 @@ from classes.Weapon import Weapon
 from classes.Gear import Gear
 from classes.Favor import Favor
 from classes.Potential import Potential
+from classes.Engrave import Engrave
 from classes.MemoryLobby import MemoryLobby
 from classes.Momotalk import Momotalk
 
@@ -17,7 +18,7 @@ ARCHIVE_POOL = [
 
 
 class Character(object):
-    def __init__(self, id, dev_name, model_prefab_name, portrait, family_name_en, personal_name_en, family_name_reading_en, personal_name_reading_en, variant, wiki_name, wiki_name_jp, rarity, school, club, role, position, damage_type, armor_type, combat_class, equipment, weapon_type, uses_cover, main_combat_style_id, profile, normal_skill, normal_gear_skill, ex_skill, passive_skill, passive_weapon_skill, sub_skill, stats, weapon, gear, favor, potential, memory_lobby, momotalk, liked_gift_tags, character_pool, costume):
+    def __init__(self, id, dev_name, model_prefab_name, portrait, family_name_en, personal_name_en, family_name_reading_en, personal_name_reading_en, variant, wiki_name, wiki_name_jp, rarity, school, club, role, position, damage_type, armor_type, combat_class, equipment, weapon_type, uses_cover, main_combat_style_id, profile, normal_skill, normal_gear_skill, ex_skill, passive_skill, passive_weapon_skill, sub_skill, stats, weapon, gear, favor, potential, engrave, memory_lobby, momotalk, liked_gift_tags, character_pool, costume):
         self.id = id
         self.rarity = rarity
         self._school = school
@@ -43,6 +44,7 @@ class Character(object):
         self.gear = gear
         self.favor = favor
         self.potential = potential
+        self.engrave = engrave
         self.memory_lobby = memory_lobby
         self.momotalk = momotalk
         self.liked_gift_tags = liked_gift_tags
@@ -162,13 +164,15 @@ class Character(object):
         return self._character_pool
 
     @classmethod
-    def from_data(cls, character_id, data, ext_missing_skill_localization = None, ext_missing_skill_effect_localization = None):
+    def from_data(cls, character_id, data, ext_missing_skill_localization = None, ext_missing_skill_effect_localization = None, ext_missing_localization = None):
         Skill.missing_skill_localization = ext_missing_skill_localization
         Skill.missing_skill_effect_localization = ext_missing_skill_effect_localization
+        Engrave.missing_localization = ext_missing_localization
 
         character = data.characters[character_id]
         character_ai = data.characters_ai[character['CharacterAIId']]
         costume = data.costumes[character['CostumeGroupId']]
+        engrave = Engrave.from_data(character_id, data)
 
         liked_gift_tags = character_id in data.characters_cafe_tags and data.characters_cafe_tags[character_id]['FavorItemTags'] or None
         portrait = costume['TextureDir'][costume['TextureDir'].rfind('/')+1:]
@@ -202,7 +206,7 @@ class Character(object):
             Profile.from_data(character_id, data),
             Skill.from_data(data.characters_skills[(costume['CharacterSkillListGroupId'], 0, 0, 0)]['PublicSkillGroupId'][0], data, show_skill_slot='Normal'),
             (character_id, 0, 2, 0) in data.characters_skills and Skill.from_data(data.characters_skills[(costume['CharacterSkillListGroupId'], 0, 2, 0)]['PublicSkillGroupId'][0], data, show_skill_slot='Gear Normal') or None,
-            Skill.from_data(data.characters_skills[(costume['CharacterSkillListGroupId'], 0, 0, 0)]['ExSkillGroupId'][0], data, 5, show_skill_slot='EX'),
+            Skill.from_data(data.characters_skills[(costume['CharacterSkillListGroupId'], 0, 0, 0)]['ExSkillGroupId'][0], data, engrave.ex_skill_max_level, show_skill_slot='EX'),
             Skill.from_data(data.characters_skills[(costume['CharacterSkillListGroupId'], 0, 0, 0)]['PassiveSkillGroupId'][0], data, show_skill_slot='Passive'),
             Skill.from_data(data.characters_skills[(costume['CharacterSkillListGroupId'], 2, 0, 0)]['PassiveSkillGroupId'][0], data, show_skill_slot='Weapon Passive'),
             Skill.from_data(data.characters_skills[(costume['CharacterSkillListGroupId'], 0, 0, 0)]['ExtraPassiveSkillGroupId'][0], data, show_skill_slot='Sub'),
@@ -211,6 +215,7 @@ class Character(object):
             (character_id, 1) in data.gear and Gear.from_data(character_id, data) or None,
             Favor.from_data(character_id, data),
             Potential.from_data(character_id, data),
+            engrave,
             MemoryLobby.from_data(character_id, data),
             Momotalk.from_data(character_id, data),
             liked_gift_tags,

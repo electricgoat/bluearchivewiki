@@ -990,8 +990,8 @@
             "GroupId": "ChiseEx01",
             "NameEn": "This may hurt~",
             "DescriptionEn": "Deal continuous damage in a circular area equivalent to $1 of Chise's Attack. (Duration: $2)",
-            "ReplaceOnLevel6": "Deal $1 of Chise's Attack as damage to enemies in a circular area, then deal continuous damage equivalent to $2 of Chise's Attack. (Duration: $3)",
-            "DescriptionGeneral": "Deal {{SkillValue|0~329%}} of Chise's Attack as damage to enemies in a circular area, then deal continuous damage equivalent to {{SkillValue|56~106%}} of Chise's Attack. (Duration: {{SkillValue|10 seconds}})"
+            "ReplaceOnLevel6": "Deal $1 damage to enemies in a circular area, then deal continuous damage equivalent to $2 of Chise's Attack. (Duration: $3)",
+            "DescriptionGeneral": "Deal {{SkillValue|0~329%}} damage to enemies in a circular area, then deal continuous damage equivalent to {{SkillValue|56~106%}} of Chise's Attack. (Duration: {{SkillValue|10 seconds}})"
         },
         {
             "GroupId": "ChisePublic01",
