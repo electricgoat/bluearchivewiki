@@ -1,6 +1,7 @@
 import os
 import argparse
 from collections import Counter
+from datetime import datetime
 from typing import NamedTuple
 
 from jinja2 import Environment, FileSystemLoader
@@ -24,16 +25,13 @@ STAGE_NAMES = {'Explosion': 1300413998, 'Pierce': 2593570114, 'Mystic': 28292142
 #difficulty levels as localized
 LEVELS = {'Normal': 'A', 'Hard': 'B', 'VeryHard': 'C'}
 
-#EngraveTreeType, each with a reward group of the stage
-REWARD_TYPES = ['Ego', 'Conscious', 'Unconscious']
-
 ARMOR_TYPES = ['Normal', 'LightArmor', 'HeavyArmor', 'CompositeArmor', 'Unarmed', 'ElasticArmor']
 BULLET_TYPES = ['Normal', 'Explosion', 'Pierce', 'Chemical', 'Mystic', 'Sonic']
 MATCHUPS = ['Resist', 'Normal', 'Effective', 'Weak']
 
 
 class TacticalRelayContext(NamedTuple):
-    """The loaded game data and dictionaries, and the characters by DevName, which stage files spawn them by."""
+    """The loaded game data and dictionaries, the characters by DevName, which stage files spawn them by, and the students' wiki names by LocalizeEtcId."""
     data: BlueArchiveData
     relay: BlueArchiveTacticalRelayData
     characters: dict[int, Character]
@@ -41,6 +39,7 @@ class TacticalRelayContext(NamedTuple):
     furniture: dict[int, Furniture]
     emblems: dict[int, Emblem]
     units: dict[str, dict]
+    students: dict[int, str]
 
     def wiki_card(self, type: str, id: int, **params) -> str:
         return shared.functions.wiki_card(type, id, self.data, self.characters, self.items, self.furniture, self.emblems, **params)
@@ -50,23 +49,21 @@ env = Environment(loader=FileSystemLoader(os.path.dirname(__file__)))
 
 
 def generate(ctx: TacticalRelayContext, outdir: str):
-    seasons = sorted(ctx.relay.stages)
-    if len(seasons) > 1: print(f"The stage table has seasons {seasons}, the page shows the last one's")
-    rows = sorted(ctx.relay.stages[seasons[-1]], key=lambda x: (int(x['StageNumber']), list(LEVELS).index(x['StageDifficulty'])))
-    stages = {}
-    for row in rows: stages.setdefault(row['StageType'], []).append(row)
-
-    #The passive skills of every stage make the mode's rules, the others a stage's special rule
-    common = [x for x in passives(ctx, rows[0]) if all(x in passives(ctx, row) for row in rows)]
+    now = str(datetime.now())
+    for x in ctx.relay.seasons.values():
+        if x['SeasonStartDate'] > now: print(f"Season {x['SeasonName']} begins on {x['SeasonStartDate']}, the page leaves it out until then")
+    current, *past = [season(ctx, x) for x in sorted(ctx.relay.stages, reverse=True) if ctx.relay.seasons[x]['SeasonStartDate'] <= now]
+    rows, common = current['rows'], current['common']
 
     wikitext = env.get_template('templates/template_tactical_relay.txt').render(
-        intro = intro(ctx, seasons[-1], rows),
+        intro = intro(ctx, rows),
+        season = current,
+        past_seasons = past,
         squads = squads(ctx, rows, common),
         battle = battle(ctx, rows, common),
-        stages = [stage(ctx, x, common) for x in stages.values()],
         levels = levels(rows),
         rewards = rewards(ctx, rows),
-        achievements = achievements(ctx, rows),
+        achievements = achievements(ctx),
     )
 
     os.makedirs(os.path.join(outdir, 'modes'), exist_ok=True)
@@ -74,16 +71,31 @@ def generate(ctx: TacticalRelayContext, outdir: str):
         f.write(wikitext)
 
 
-def intro(ctx: TacticalRelayContext, season_id: int, rows: list[dict]) -> dict:
-    """When the season runs, the most squads a level takes, the mission that opens the mode, and the clears its ranking waits for."""
-    #The season row's dates are placeholders, its achievements run as long as the season
-    missions = season_missions(ctx, rows)
+def season(ctx: TacticalRelayContext, season_id: int) -> dict:
+    """A season's name, dates, rows of the stage table and stages. The passive skills all rows have in common make the mode's rules, the others a stage's special rule."""
+    info = ctx.relay.seasons[season_id]
+    rows = sorted(ctx.relay.stages[season_id], key=lambda x: (int(x['StageNumber']), list(LEVELS).index(x['StageDifficulty'])))
+    common = [x for x in passives(ctx, rows[0]) if all(x in passives(ctx, row) for row in rows)]
+    stages = {}
+    for row in rows: stages.setdefault(row['StageType'], []).append(row)
+    return {
+        'name': f"Season {info['SeasonName']}" if info['SeasonName'] != '0' else 'BETA',
+        'start': shared.functions.format_datetime(info['SeasonStartDate']),
+        #A season ends in 2100 until its end is known
+        'end': shared.functions.format_datetime(info['SeasonEndDate']) if info['SeasonEndDate'] < '2099' else None,
+        'ranking': info['SeasonRankStillCounting'],
+        'rows': rows,
+        'common': common,
+        'stages': [stage(ctx, x, common) for x in stages.values()],
+    }
+
+
+def intro(ctx: TacticalRelayContext, rows: list[dict]) -> dict:
+    """The most squads a level takes, and the mission that opens the mode."""
     stage = ctx.data.campaign_stages[ctx.relay.open_condition['TacticalRelay']['CampaignStageId']] #CHAPTER05_Normal_Main_Stage05
     return {
-        'period': date_range(min(x['StartDate'] for x in missions), max(x['EndDate'] for x in missions)),
         'squads': max(x['EchelonCount'] for x in rows),
         'unlock': f"{int(stage['Name'].split('_')[0].removeprefix('CHAPTER'))}-{stage['StageNumber']}",
-        'ranking': ctx.relay.seasons[season_id]['SeasonRankStillCounting'],
     }
 
 
@@ -158,14 +170,18 @@ def gauge_bonus(ctx: TacticalRelayContext, rows: list[dict], gauge: int) -> dict
 
 
 def stage(ctx: TacticalRelayContext, rows: list[dict], common: list[str]) -> dict:
-    """A stage's row of the stage table: name, terrain, enemies by armor type, the most common first, special rule, and the enemies' level on each level.
-    The stage's sections alternate between its two armor types, which the run checks."""
-    enemies = {}
+    """A stage's row of the stage table: name, terrain, enemies by armor type, the most common first, students among them by level and section, special rule,
+    and the enemies' level on each level. Sections alternate between the stage's two armor types, which the run checks. A student with another one has it with their name."""
+    enemies, students = {}, {}
     for row in rows:
         armors = (row['EnemyArmorType'], row['EnemySubArmorType'])
         for n, units in enumerate(sections(ctx, row)):
-            if {x['ArmorType'] for x in units} != {armors[n % 2]}: print(f"{row['Name']} section {n + 1} has other enemies than {armors[n % 2]} ones")
-            for unit in units: enemies.setdefault(unit['ArmorType'], Counter())[localized_etc(ctx, unit['LocalizeEtcId'], 'Name')] += 1
+            armor = armors[n % 2]
+            guests = {ctx.students[x['LocalizeEtcId']]: x['ArmorType'] for x in units if x['LocalizeEtcId'] in ctx.students}
+            others = [x for x in units if x['LocalizeEtcId'] not in ctx.students]
+            if any(x['ArmorType'] != armor for x in others): print(f"{row['Name']} section {n + 1} has other enemies than {armor} ones")
+            for unit in others: enemies.setdefault(unit['ArmorType'], Counter())[localized_etc(ctx, unit['LocalizeEtcId'], 'Name')] += 1
+            if guests: students[(LEVELS[row['StageDifficulty']], n + 1)] = [(name, shared.functions.armor_type(x) if x != armor else None) for name, x in guests.items()]
 
     rule_skills = dict.fromkeys(x for row in rows for x in passives(ctx, row) if x not in common)
     gauge = limit_break_gauge(ctx, rows[0])['MaxGauge']
@@ -174,11 +190,19 @@ def stage(ctx: TacticalRelayContext, rows: list[dict], common: list[str]) -> dic
         'name': localized(ctx, STAGE_NAMES[rows[0]['StageType']]),
         'terrain': shared.functions.environment_type(rows[0]['StageTopography']),
         'enemies': [(shared.functions.armor_type(armor), merged(names)) for armor, names in enemies.items()],
+        'students': students,
         #The tips list the terrain and the two armor types first
-        'rules': [(localized_etc(ctx, x, 'Name'), shared.functions.nl2br(localized_etc(ctx, x, 'Description'))) for x in rows[0]['WaveInfoTipLocalizeEtcId'][3:]],
+        'rules': [special_rule(ctx, x) for x in rows[0]['WaveInfoTipLocalizeEtcId'][3:]],
         'gains': [percent(x * 10000 // gauge) for x in sorted(gains)],
         'enemy_levels': [ctx.data.ground[x['GroundID']]['LevelMinion'] for x in rows],
     }
+
+
+def special_rule(ctx: TacticalRelayContext, key: int) -> tuple[str, str]:
+    """A special rule's name and description. A new season rewrites them under the same key, so the run says if the translation is of another text."""
+    game, text = ctx.relay.etc_localization[key], ctx.data.etc_localization[key]
+    if any(game[x] != text[x] for x in ('NameJp', 'DescriptionJp')): print(f"Special rule {key} has a new text, its translation is outdated: {game['NameJp']}\n{game['DescriptionJp']}")
+    return localized_etc(ctx, key, 'Name'), shared.functions.nl2br(localized_etc(ctx, key, 'Description'))
 
 
 def sections(ctx: TacticalRelayContext, row: dict) -> list[list[dict]]:
@@ -223,46 +247,60 @@ def levels(rows: list[dict]) -> list[dict]:
 
 
 def rewards(ctx: TacticalRelayContext, rows: list[dict]) -> dict:
-    """The coins each wave cleared gives on each level, and expiration info. So far every stage of a level gives the same,
-    whichever reward type the player picks, which the run checks."""
-    waves = {}
-    for difficulty, level in LEVELS.items():
-        groups = [[(x['ClearWave'], x['RewardParcelType'], x['RewardId'], x['RewardAmount']) for x in ctx.relay.rewards[row[f'StageRewardId{type}']]]
-                  for row in rows if row['StageDifficulty'] == difficulty for type in REWARD_TYPES]
-        if any(x != groups[0] for x in groups): print(f"Level {level}'s stages or reward types give different rewards, the page shows the first's")
-        for wave, type, id, amount in groups[0]: waves.setdefault(wave, {})[level] = (type, id, amount)
+    """What every stage gives, the materials of each, and the average amounts a battle gives on each level by the furthest wave cleared.
+    The stages give the same amounts, which the run checks."""
+    given = {}
+    for row in rows: given.setdefault(row['StageType'], {}).update(dict.fromkeys(x['RewardId'] for x in ctx.relay.rewards[row['StageRewardId']]))
+    common = [x for x in given[rows[0]['StageType']] if all(x in ids for ids in given.values())]
 
-    [(type, id)] = {(type, id) for wave in waves.values() for type, id, amount in wave.values()}
-    coin = ctx.data.items[id]
+    levels = []
+    for difficulty, level in LEVELS.items():
+        amounts = [average_amounts(ctx, row['StageRewardId']) for row in rows if row['StageDifficulty'] == difficulty]
+        if any(x != amounts[0] for x in amounts): print(f"Level {level}'s stages give different amounts, the page shows the first's")
+        levels.append({'level': level, 'amounts': amounts[0]})
+
     return {
-        'coin': ctx.wiki_card(type, id),
-        'waves': {wave: [f"{amounts[x][2]:,}" if x in amounts else '' for x in LEVELS.values()] for wave, amounts in sorted(waves.items())},
-        'expiry': coin['ExpirationDateTime'][:16],
-        'expiry_change': {'card': ctx.wiki_card(coin['ExpiryChangeParcelType'], coin['ExpiryChangeId']), 'amount': coin['ExpiryChangeAmount']},
+        'common': [ctx.wiki_card('Item', x) for x in common],
+        'icons': {ctx.items[x].name_en: ctx.wiki_card('Item', x, text='') for x in common},
+        #A stage's type is the attack type of the students whose Engrave levels take its materials
+        'stages': [(localized(ctx, STAGE_NAMES[type]), shared.functions.damage_type(type), [ctx.wiki_card('Item', x) for x in ids if x not in common]) for type, ids in given.items()],
+        'levels': levels,
+        'waves': sorted({wave for x in levels for waves in x['amounts'].values() for wave in waves}),
     }
 
 
-def achievements(ctx: TacticalRelayContext, rows: list[dict]) -> dict:
-    """The season's achievements of clearing a stage's last wave a number of times, the levels with the same ones together, and what they give in all."""
-    missions = season_missions(ctx, rows)
-    groups, totals = {}, Counter()
-    for row in rows:
-        ladder = sorted([x for x in missions if x['CompleteConditionParameter'][0] == row['Id']], key=lambda x: x['CompleteConditionCount'])
-        if any(x['CompleteConditionParameter'][1] != sum(row['WavesPerSections']) for x in ladder): print(f"{row['Name']} has achievements for another wave than its last")
-        key = tuple((x['CompleteConditionCount'], parcel_cards(ctx, x)) for x in ladder)
-        groups.setdefault(key, []).append(f"{localized(ctx, STAGE_NAMES[row['StageType']])} {LEVELS[row['StageDifficulty']]}")
-        for x in ladder: totals.update({(type, id): amount for type, id, amount in zip(x['MissionRewardParcelType'], x['MissionRewardParcelId'], x['MissionRewardAmount'])})
+def average_amounts(ctx: TacticalRelayContext, group_id: int) -> dict[str, dict[int, str]]:
+    """The average amount a reward group gives of each kind of item by wave, the kind being its name without the color: Worry Note (Red).
+    Its rows are certain amounts and chances of one more, so 4.58 is 4 and a 58% chance of 1 more, as the page says."""
+    amounts = {}
+    for x in ctx.relay.rewards[group_id]:
+        if x['RewardProb'] < 10000 and x['RewardAmount'] > 1: print(f"Reward group {group_id} has a chance of {x['RewardAmount']} at once on wave {x['ClearWave']}, the page says chances are of 1 more")
+        amounts.setdefault(ctx.items[x['RewardId']].name_en.partition(' (')[0], Counter())[x['ClearWave']] += x['RewardAmount'] * x['RewardProb']
 
+    return {kind: {wave: f"{x / 10000:.2f}" for wave, x in waves.items()} for kind, waves in amounts.items()}
+
+
+def achievements(ctx: TacticalRelayContext) -> dict:
+    """The achievements of clearing the mode's battles a number of times: the numbers, the last ones in even steps, the reward each gives, and what they give in all."""
+    missions = sorted(ctx.relay.missions, key=lambda x: x['CompleteConditionCount'])
+    if len({parcel_cards(ctx, x) for x in missions}) > 1: print("The achievements give different rewards, the page shows the first's")
+    totals = Counter()
+    for x in missions: totals.update(dict(zip(zip(x['MissionRewardParcelType'], x['MissionRewardParcelId']), x['MissionRewardAmount'])))
+
+    #Lines don't break within the numbers
+    number = lambda x: shared.functions.format_thousands(x).replace(' ', '&nbsp;')
+    clears = [x['CompleteConditionCount'] for x in missions]
+    steps = [b - a for a, b in zip(clears, clears[1:])]
+    even = next(i for i in range(len(steps)) if len(set(steps[i:])) == 1)
     return {
-        'groups': [{'levels': levels, 'ladder': list(key)} for key, levels in groups.items()],
         'count': len(missions),
+        'reward': parcel_cards(ctx, missions[0]),
+        'clears': [number(x) for x in clears[:even]],
+        'step': number(steps[-1]),
+        'step_from': number(clears[even]),
+        'step_to': number(clears[-1]),
         'totals': [ctx.wiki_card(type, id, quantity=amount) for (type, id), amount in sorted(totals.items())],
     }
-
-
-def season_missions(ctx: TacticalRelayContext, rows: list[dict]) -> list[dict]:
-    ids = {x['Id'] for x in rows}
-    return [x for x in ctx.relay.missions if x['CompleteConditionParameter'][0] in ids]
 
 
 def parcel_cards(ctx: TacticalRelayContext, mission: dict) -> str:
@@ -326,11 +364,6 @@ def percent(amount: int) -> str:
     return f"{amount / 100:g}%"
 
 
-def date_range(start: str, end: str) -> str:
-    """A {{DateRange}} of two times of the data (UTC+9), which the wiki shows in the reader's time zone."""
-    return f"{{{{DateRange|{shared.functions.format_datetime(start)}|{shared.functions.format_datetime(end)}}}}}"
-
-
 def localized(ctx: TacticalRelayContext, key: int) -> str:
     """A LocalizeExcelTable text in English, or in Japanese until it has a translation"""
     text = ctx.data.localization.get(key, {})
@@ -347,12 +380,14 @@ def localized_etc(ctx: TacticalRelayContext, key: int, field: str) -> str:
 
 def init(args: dict) -> TacticalRelayContext:
     data = load_data(args['data_primary'], args['data_secondary'], args['translation'])
+    dictionaries = build_standard_dictionaries(data)
 
     return TacticalRelayContext(
         data = data,
         relay = load_tactical_relay_data(args['data_primary']),
-        **build_standard_dictionaries(data)._asdict(),
+        **dictionaries._asdict(),
         units = {x['DevName']: x for x in data.characters.values()},
+        students = {data.characters[id]['LocalizeEtcId']: x.wiki_name for id, x in dictionaries.characters.items()},
     )
 
 

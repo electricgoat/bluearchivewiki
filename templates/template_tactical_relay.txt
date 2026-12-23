@@ -1,23 +1,26 @@
 {{'{{'}}#seo:
-    |title=Virtual Aptitude Test BETA (仮想適性試験)
+    |title=Virtual Aptitude Test (仮想適性試験)
     |title_mode=append
-    |keywords=Virtual Aptitude Test,仮想適性試験,Tactical Relay,game mode,beta
-    |description=Virtual Aptitude Test is a Blue Archive battle mode in which up to {{intro.squads}} squads take turns fighting waves of enemies
+    |keywords=Virtual Aptitude Test,仮想適性試験,Tactical Relay,game mode,Mindscape Bloom,深層相談
+    |description=Virtual Aptitude Test is a Blue Archive battle mode in which up to {{intro.squads}} squads take turns fighting waves of enemies for Mindscape Bloom materials
     |image = Virtual Aptitude Test.png
-    |image_alt = Virtual Aptitude Test BETA
+    |image_alt = Virtual Aptitude Test
 {{'}}'}}
-[[File:Virtual Aptitude Test.png|thumb|400px|Virtual Aptitude Test BETA]]
-'''Virtual Aptitude Test''' (仮想適性試験; Tactical Relay internally) is a battle mode in which up to {{intro.squads}} squads take turns fighting waves of enemies. Its first run, '''Virtual Aptitude Test BETA''', is held in the Japanese version from {{intro.period}}. The mode opens after clearing [[Missions/{{intro.unlock}}|Mission {{intro.unlock}}]], and [[Plana]] runs the tests.
+{%- macro rule(stage) %}
+{%- for name, description in stage.rules %}'''{{name}}'''<br>{{description}}<br>{% endfor %}Limit Break gauge: +{{stage.gains|join(', +')}} each time
+{%- endmacro %}
+[[File:Virtual Aptitude Test.png|thumb|400px|Virtual Aptitude Test]]
+'''Virtual Aptitude Test''' (仮想適性試験; Tactical Relay internally) is a battle mode in which up to {{intro.squads}} squads take turns fighting waves of enemies for Mindscape Bloom (深層相談) materials. It was added to the Japanese version on {{'{{'}}DateTime|2026-12-23T11:30+09{{'}}'}}, after a [[#Beta|beta]]. The mode opens after clearing [[Missions/{{intro.unlock}}|Mission {{intro.unlock}}]], and [[Plana]] runs the tests.
 
 ==Overview==
 [[File:Virtual Aptitude Test formation.png|thumb|400px|Squads and a stage's mission info]]
-There are {{stages|length}} stages, each with {{levels|length}} levels: {{levels[:-1]|map(attribute='level')|join(', ')}} and {{levels[-1].level}}. Only level {{levels[0].level}} is open at first, and clearing a level opens the next one. A stage's enemies come in sections of {{(levels[0].waves / levels[0].sections)|int}} waves, and their armor alternates between two types from one section to the next.
+There are {{season.stages|length}} stages, each with {{levels|length}} levels: {{levels[:-1]|map(attribute='level')|join(', ')}} and {{levels[-1].level}}. Only level {{levels[0].level}} is open at first, and clearing a level opens the next one. A stage's enemies come in sections of {{(levels[0].waves / levels[0].sections)|int}} waves, and their armor alternates between two types from one section to the next.
 
-Battle rewards depend on the furthest wave reached. Once a stage has been cleared, sweep function is unlocked; note that sweep gives the rewards of the best record achieved for given stage.
+Battle rewards depend on the furthest wave reached. Once the first wave of a level has been cleared, its sweep function is unlocked; note that sweep gives the rewards of the best record achieved for given level.
 
-The mission info screen ranks Sensei's records on each stage by level, waves cleared and clear time, and shows ''Tallying'' until {{intro.ranking}} Senseis have cleared the stage. The records don't show on the profile.
+The mode runs in seasons, and each one changes the stages' special rules. {{season.name}} began on {{'{{'}}DateTime|{{season.start}}{{'}}'}}{% if season.end %} and ends on {{'{{'}}DateTime|{{season.end}}{{'}}'}}{% endif %}. Levels opened in the season before, the beta included, stay open, but sweeping has to be unlocked again. Clearing a level above {{levels[0].level}} then also counts as clearing the stage's lower levels up to the same wave, and unlocks sweeping them.
 
-Being a beta, the details of mode mechanics are subject to change.
+The mission info screen ranks Sensei's records of the season on each stage by level, waves cleared and clear time, and shows ''Tallying'' until {{season.ranking}} Senseis have cleared the stage. The records don't show on the profile.
 {{'{{'}}Clear{{'}}'}}
 
 ==Squads==
@@ -113,7 +116,7 @@ The gauge capacity grows by {{battle.limit_break.step}} for every {{battle.limit
 
 ==Stages==
 [[File:Virtual Aptitude Test stage select.png|thumb|400px|Choosing a level and a stage]]
-A stage's sections alternate between its two armor types, beginning with the first one listed. Each stage also has a special rule that charges the Limit Break gauge.
+A stage's sections alternate between its two armor types, beginning with the first one listed.{% if season.stages|selectattr('students')|list %} The sections with students among the enemies are named, and a student's armor type is given where it isn't the section's.{% endif %} Each stage also has a special rule that charges the Limit Break gauge.
 {{'{{'}}Clear{{'}}'}}
 {| class="wikitable"
 !Stage
@@ -121,12 +124,13 @@ A stage's sections alternate between its two armor types, beginning with the fir
 !Enemies
 !Special rule
 !Enemy level<br>({{levels|map(attribute='level')|join(' / ')}})
-{%- for stage in stages %}
+{%- for stage in season.stages %}
 |-
 |'''{{stage.name}}'''
 | style="text-align:center" |{{'{{'}}Icon|{{stage.terrain}}|size=24{{'}}'}}<br>{{stage.terrain}}
 |{% for armor, names in stage.enemies %}{% if not loop.first %}<br>{% endif %}<span class="{{armor|lower}}">'''{{armor}}'''</span>: {{names|join(', ')}}{% endfor %}
-|{% for name, description in stage.rules %}'''{{name}}'''<br>{{description}}<br>{% endfor %}Limit Break gauge: +{{stage.gains|join(', +')}} each time
+{%- for (level, section), names in stage.students.items() %}<br>'''Level {{level}}, section {{section}}''': {% for name, armor in names %}{% if not loop.first %}, {% endif %}[[{{name}}]]{% if armor %} (<span class="{{armor|lower}}">{{armor}}</span>){% endif %}{% endfor %}{% endfor %}
+|{{rule(stage)}}
 | style="text-align:center" |{{stage.enemy_levels|join(' / ')}}
 {%- endfor %}
 |}
@@ -152,47 +156,72 @@ A stage's sections alternate between its two armor types, beginning with the fir
 |}
 
 ==Rewards==
-[[File:Virtual Aptitude Test coins.png|thumb|400px|Coins and the shop]]
-Battles reward {{rewards.coin}} depending on the number of cleared waves:
+[[File:Virtual Aptitude Test rewards.png|thumb|400px|Rewards of each stage]]
+Battles reward {{rewards.common|join(' and ')}} and materials for Mindscape Bloom (深層相談). The color of the materials depends on the stage, and is the one students of that attack type need:
+{| class="wikitable"
+!Stage
+!Attack type
+!Materials
+{%- for name, attack_type, materials in rewards.stages %}
+|-
+|{{name}}
+|<span class="{{attack_type|lower}}">{{attack_type}}</span>
+|{{materials|join(' ')}}
+{%- endfor %}
+|}
+{{'{{'}}Clear{{'}}'}}
+{%- set example = (rewards.levels[0].amounts.values()|first)[1] %}
+The amounts depend on the level and the furthest wave cleared, and are the same on every stage. They are averages: {{example}} means {{example.split('.')[0]}} and a {{example.split('.')[1]|int}}% chance of 1 more, which the game doesn't show.
 {| class="wikitable" style="text-align:center"
 ! rowspan="2" |Wave
-! colspan="{{levels|length}}" |Coins
-|-
-{%- for level in levels %}
-!{{level.level}}
+{%- for level in rewards.levels %}
+! colspan="{{level.amounts|length}}" |Level {{level.level}}
 {%- endfor %}
-{%- for wave, amounts in rewards.waves.items() %}
 |-
-|{{wave}}
-{%- for x in amounts %}
-|{{x}}
+{%- for level in rewards.levels %}
+{%- for kind in level.amounts %}
+!{{rewards.icons.get(kind, kind)}}
+{%- endfor %}
+{%- endfor %}
+{%- for wave in rewards.waves %}
+|-
+!{{wave}}
+{%- for level in rewards.levels %}
+{%- for amounts in level.amounts.values() %}
+|{{amounts.get(wave, '')}}
+{%- endfor %}
 {%- endfor %}
 {%- endfor %}
 |}
-
-The coins can be used at the [[Shop#Virtual Aptitude Test Section|Virtual Aptitude Test BETA shop]], which provides growth materials and unlike most shops '''doesn't reset''' at the start of each month. Coins are set to expire on {{'{{'}}DateTime|{{rewards.expiry}}+9{{'}}'}}, expired coins will turn into {{rewards.expiry_change.card}}, at 1:{{rewards.expiry_change.amount}} exchange rate.
-{{'{{'}}Clear{{'}}'}}
 
 ===Achievements===
-{%- if achievements.groups|length == 1 %}
-Each level of each stage has achievements for clearing its last wave a number of times:
-{%- else %}
-The levels have achievements for clearing their last wave a number of times:
-{%- endif %}
-{%- for group in achievements.groups %}
-{%- if achievements.groups|length > 1 %}
-'''{{group.levels|join(', ')}}'''
-{%- endif %}
-{| class="wikitable" style="text-align:center"
-!Clears
-!Reward
-{%- for count, cards in group.ladder %}
+The mode's achievements for clearing battles aren't tied to a season. They give {{achievements.reward}} each, for {{achievements.clears[:-1]|join(', ')}} and {{achievements.clears[-1]}} clears, then for every {{achievements.step}} clears from {{achievements.step_from}} to {{achievements.step_to}}. In total, the {{achievements.count}} achievements give {{achievements.totals|join(' and ')}}.
+
+==Previous seasons==
+{| class="wikitable"
+!Season
+!Stage
+!Special rule
+{%- for past in past_seasons %}
+{%- for stage in past.stages %}
 |-
-|{{count}}
-|{{cards}}
+{%- if loop.first %}
+| rowspan="{{past.stages|length}}" |'''{{past.name}}'''<br>{{'{{'}}DateRange|{{past.start}}|{{past.end}}{{'}}'}}
+{%- endif %}
+|{{stage.name}}
+|{{rule(stage)}}
+{%- endfor %}
 {%- endfor %}
 |}
-{%- endfor %}
-In total, the {{achievements.count}} achievements give {{achievements.totals|join(' and ')}}.
+
+===Beta===
+[[File:Virtual Aptitude Test coins.png|thumb|400px|The beta's coins and shop]]
+'''Virtual Aptitude Test BETA''' differed from the mode as released:
+* Battles rewarded {{'{{'}}ItemCard|Virtual Aptitude Test BETA Coin{{'}}'}}: up to 120, 210 and 320 on levels A, B and C. They were spent in a [[Shop#Virtual Aptitude Test Section|shop]] that closed with the beta, when unspent coins turned into Credits.
+* Levels A, B and C cost 20, 30 and 40 AP.
+* Level C had 15 waves in 5 sections, took 5 squads, and didn't end with students to fight.
+* The achievements were for clearing each level of each stage 1, 3, 7 and 10 times.
+* The Limit Break gauge didn't show how much time Limit Break had left.
+{{'{{'}}Clear{{'}}'}}
 
 [[Category:Game modes]]

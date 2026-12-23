@@ -781,7 +781,7 @@ def load_battle_pass_data(path):
 
 BlueArchiveTacticalRelayData = collections.namedtuple(
     'BlueArchiveTacticalRelayData',
-    ['seasons', 'stages', 'rewards', 'missions', 'level_adjustment', 'apc_slots', 'favor_bonus', 'open_condition', 'damage_factors']
+    ['seasons', 'stages', 'rewards', 'missions', 'level_adjustment', 'apc_slots', 'favor_bonus', 'open_condition', 'damage_factors', 'etc_localization']
 )
 
 def load_tactical_relay_data(path):
@@ -789,11 +789,13 @@ def load_tactical_relay_data(path):
         seasons =           load_generic(path, 'TacticalRelaySeasonManageExcelTable.json', key='SeasonId'),
         stages =            load_file_grouped(path, 'TacticalRelayStageExcelTable.json', 'SeasonId'),
         rewards =           load_file_grouped(path, 'TacticalRelayStageRewardExcelTable.json', 'GroupId'),
-        #The achievements of clearing a stage's waves, their first parameter is the stage
-        missions =          load_file_grouped(path, 'MissionExcelTable.json', 'CompleteConditionType').get('Reset_SpecificTacticalRelayWaveClear', []),
+        #The achievements of clearing the mode's battles, whatever the stage and season
+        missions =          load_file_grouped(path, 'MissionExcelTable.json', 'CompleteConditionType')['Achieve_ClearTacticalRelayCount'],
         level_adjustment =  {x['Difficulty']: x for x in load_generic(path, 'CharacterLeveladjustmentExcelTable.json', key=None) if x['ContentType'] == 'TacticalRelay'},
         apc_slots =         load_generic(path, 'ApcSlotDefineExcelTable.json', key='ApcSlotDefineId'),
         favor_bonus =       load_generic(path, 'FavorCollectionScoreBonusExcelTable.json'),
         open_condition =    load_generic(path, 'OpenConditionExcelTable.json', key='OpenConditionContentType'),
         damage_factors =    load_generic(path, 'BulletArmorDamageFactorExcelTable.json', key=None),
+        #The game's own texts, to tell which translations are of an earlier season's
+        etc_localization =  load_generic(path, 'LocalizeEtcExcelTable.json', key='Key'),
     )
