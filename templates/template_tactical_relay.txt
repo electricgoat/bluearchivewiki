@@ -10,7 +10,7 @@
 {%- for name, description in stage.rules %}'''{{name}}'''<br>{{description}}<br>{% endfor %}Limit Break gauge: +{{stage.gains|join(', +')}} each time
 {%- endmacro %}
 [[File:Virtual Aptitude Test.png|thumb|400px|Virtual Aptitude Test]]
-'''Virtual Aptitude Test''' (仮想適性試験; Tactical Relay internally) is a battle mode in which up to {{intro.squads}} squads take turns fighting waves of enemies for Mindscape Bloom (深層相談) materials. It was added to the Japanese version on {{'{{'}}DateTime|2026-12-23T11:30+09{{'}}'}}, after a [[#Beta|beta]]. The mode opens after clearing [[Missions/{{intro.unlock}}|Mission {{intro.unlock}}]], and [[Plana]] runs the tests.
+'''Virtual Aptitude Test''' (仮想適性試験; Tactical Relay internally) is a battle mode in which up to {{intro.squads}} squads take turns fighting waves of enemies for [[Mindscape Bloom]] (深層相談) materials. It was added to the Japanese version on 2026/12/23, after a [[#Beta|beta]]. The mode opens after clearing [[Missions/{{intro.unlock}}|Mission {{intro.unlock}}]], and [[Plana]] runs the tests.
 
 ==Overview==
 [[File:Virtual Aptitude Test formation.png|thumb|400px|Squads and a stage's mission info]]
@@ -157,7 +157,7 @@ A stage's sections alternate between its two armor types, beginning with the fir
 
 ==Rewards==
 [[File:Virtual Aptitude Test rewards.png|thumb|400px|Rewards of each stage]]
-Battles reward {{rewards.common|join(' and ')}} and materials for Mindscape Bloom (深層相談). The color of the materials depends on the stage, and is the one students of that attack type need:
+Battles reward {{rewards.common|join(' and ')}} and materials for [[Mindscape Bloom]] (深層相談). The color of the materials depends on the stage, and is the one students of that attack type need:
 {| class="wikitable"
 !Stage
 !Attack type
@@ -223,5 +223,5 @@ The mode's achievements for clearing battles aren't tied to a season. They give 
 * The achievements were for clearing each level of each stage 1, 3, 7 and 10 times.
 * The Limit Break gauge didn't show how much time Limit Break had left.
 {{'{{'}}Clear{{'}}'}}
-
+{{'{{'}}WikiNavbox{{'}}'}}
 [[Category:Game modes]]
