@@ -283,6 +283,10 @@
 {%  if tier.stats != None and tier.stats.stat_type != [] -%}
 | StatBonusT1 = {{tier.stats.stat_type[0]}}
 | StatBonusValueT1 = {{tier.stats.stat_value[0]}}
+{%- if tier.stats.stat_type|length > 1 %}
+| StatBonusT1_2 = {{tier.stats.stat_type[1]}}
+| StatBonusValueT1_2 = {{tier.stats.stat_value[1]}}
+{%- endif %}
 {%- endif %}
 | UnlockFavorT{{loop.index}} = {{tier.unlock_favor}}
 {%- if tier.materials != None  %}
