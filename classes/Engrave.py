@@ -1,12 +1,13 @@
 from classes.Gear import get_recipe_materials
 from shared.functions import hashkey
+from shared.MissingTranslations import MissingTranslations
 
 EX_SKILL_MAX_LEVEL = 5
 
 
 class Engrave(object):
     """Mindscape Bloom (深層相談): one level per node of the character's tree"""
-    missing_localization = None   # MissingTranslations collector, set by Character.from_data
+    missing_localization: MissingTranslations | None = None   # set by Character.from_data
 
     def __init__(self, levels, max_level, ex_skill_max_level):
         self.levels = levels
@@ -16,7 +17,7 @@ class Engrave(object):
     @classmethod
     def from_data(cls, character_id, data):
         character_engrave = data.character_engrave[character_id]
-        nodes = sorted(data.engrave_tree[character_engrave['NodeTreeId']], key=lambda x: (x['NodeType'] == 'Special', x['NodeIndex']))
+        nodes = engrave_nodes(character_id, data)
         attainable = [x for x in nodes if x['IsUnlock'] or character_engrave['UnlockAllNode']]
         ex_skill_upgrade = sum(value for x in attainable for stat_type, value in zip(x['StatType'], x['StatValue']) if stat_type == 'ExSkillUpgrade')
 
@@ -53,6 +54,11 @@ class EngraveLevel(object):
             quote and translate(node['NodeDescription'], data).replace('\n', '<br>'),
             quote and quote['Jp'].replace('\n', '<br>')
         )
+
+
+def engrave_nodes(character_id, data):
+    """The nodes of the character's tree, by level"""
+    return sorted(data.engrave_tree[data.character_engrave[character_id]['NodeTreeId']], key=lambda x: (x['NodeType'] == 'Special', x['NodeIndex']))
 
 
 def translate(key, data):

@@ -1,0 +1,128 @@
+{{'{{'}}#seo:
+    |title=Mindscape Bloom (深層相談)
+    |title_mode=append
+    |keywords=Mindscape Bloom,深層相談,Engrave,student growth,EX Skill level 6,Virtual Aptitude Test,仮想適性試験
+    |description=Mindscape Bloom is a Blue Archive growth system: a path of {{levels|length}} levels for every student that raises their stats, and lets some students raise their EX Skill to level 6
+    |image = Mindscape Bloom.png
+    |image_alt = Mindscape Bloom
+{{'}}'}}
+{%- macro names(texts) %}{{texts[0]}}{% if texts[1] %}<br>(<span lang="ja">{{texts[1]}}</span>){% endif %}{% endmacro %}
+{%- set last = levels[-1] %}
+{%- set stages = costs.rows|map(attribute='name.0')|list %}
+[[File:Mindscape Bloom.png|thumb|400px|The Mindscape Bloom button, and a student's path with the quote, bonus and cost of a level]]
+'''Mindscape Bloom''' (深層相談; Engrave internally) is a growth system that raises students' stats with materials from the [[Virtual Aptitude Test]]. It was added to the Japanese version on 2026/12/23, and opens after clearing [[Missions/{{unlock}}|Mission {{unlock}}]].
+
+==Overview==
+Every student has a path of {{levels|length}} levels, found under the Mindscape Bloom button on the student's screen. The levels are unlocked in linear order, for materials and Credits, and each gives the student a bonus. There is no requirement on the student's own level or star grade, and each variant of a student has a separate path.
+
+The bonuses depend on the student's role and skills. Each student's page lists specific per-level bonuses in its Mindscape Bloom table. [[Characters StatChart]] can add them to the stats of all students.
+
+Only some students can unlock level {{last.number}}, which raises the maximum level of their EX Skill: see [[#EX Skill level 6|EX Skill level 6]]. Everyone else's path ends at level {{last.number - 1}} for now.
+{{'{{'}}Clear{{'}}'}}
+
+==Stages==
+The path has three stages. [[Arona]] and [[Plana]] introduce each of them in a short scene, which plays the first time a student gets there:
+* '''{{stages[0]}}''': Sensei listens to the students to help them find their talents and potential.
+* '''{{stages[1]}}''': a look into the unconscious, for sides of themselves the students don't know yet.
+* '''{{stages[2]}}''': a place Plana can tell Sensei little about. Its records may hold important facts, trifles or fiction.
+
+Every student's path costs the same, except for the color of the materials:
+{| class="wikitable" style="text-align:center"
+!Stage
+!Levels
+{%- for material in costs.materials %}
+!{{material}}
+{%- endfor %}
+{%- for row in costs.rows %}
+|-
+!{{names(row.name)}}
+|{{row.levels}}
+{%- for material in costs.materials %}
+|{{row.amounts.get(material, '')}}
+{%- endfor %}
+{%- endfor %}
+|}
+
+===Materials===
+The color of the materials goes by the student's attack type, and each stage of the [[Virtual Aptitude Test]] gives one color:
+{| class="wikitable"
+!Attack type
+!Virtual Aptitude Test stage
+! colspan="4" |Materials
+{%- for attack_type, stage, cards in materials %}
+|-
+|<span class="{{attack_type|lower}}">{{attack_type}}</span>
+|{{stage}}
+{%- for name in cards %}
+|{{'{{'}}ItemCard|{{name}}{{'}}'}}
+{%- endfor %}
+{%- endfor %}
+|}
+
+==Bonuses==
+[[File:Mindscape Bloom bonuses.png|thumb|400px|The same level for a healer and an attacker]]
+Levels come in four kinds, told apart by their icons and in the same order on every path. What a level raises depends on the student's role and skills.
+
+The table shows what levels 1 to {{last.number - 1}} give in total, from the lowest to the highest among the students of a given role. A student gets one or two of the bonuses in each cell, the most common ones coming first. Bonuses to damage on a terrain are for the one the student is best at.
+{{'{{'}}Clear{{'}}'}}
+{| class="wikitable"
+!Role
+{%- for kind in kinds %}
+! style="min-width:{{[11, 10, 14, 18][loop.index0]}}em" |{{kind.icons|join}}<br>{{names(kind.name)}}
+{%- endfor %}
+|-
+!Levels
+{%- for kind in kinds %}
+|{% if loop.first %}all others{% else %}{{kind.levels|join(', ')}}{% endif %}
+{%- endfor %}
+{%- for role, cells in bonuses %}
+|-
+!{{role}}
+{%- for cell in cells %}
+|{{cell|join('<br>')}}
+{%- endfor %}
+{%- endfor %}
+|}
+
+==EX Skill level 6==
+[[File:Mindscape Bloom EX Skill level 6.png|thumb|400px|EX Skill level 6, and the level that unlocks it]]
+Level {{last.number}}, {{last.theme[0]}} (<span lang="ja">{{last.theme[1]}}</span>), takes {{costs.rows[-1].amounts['Eleph']}} of the student's Elephs, and raises the maximum level of their EX Skill from 5 to 6. Raising the actual skill to level 6 still takes other materials, which are listed with the skill on the student's page.
+
+Initial batch of students with EX Skill level 6 unlocks:
+
+{% for student in ex_skill_students %}{{'{{'}}CharacterCard|{{student}}|attack={{'}}'}}{% endfor %}
+{{'{{'}}Clear{{'}}'}}
+
+==Achievements==
+The {{achievements.count}} achievements count the levels unlocked across all roster. In total, they give {{achievements.total}}.
+{| class="wikitable"
+!Levels unlocked
+!Reward each
+{%- for reward, steps in achievements.rewards %}
+|-
+|{{steps|join(', ')}}
+|{{reward}}
+{%- endfor %}
+|}
+
+==Quotes==
+Every level shows a quote, unlocked or not. Levels 1 to 30 have two possible quotes per node. Level 31 to {{last.number - 1}} quotes aren't signed, and are the same on every path. The quote of level {{last.number}} is unique to the student, and is listed on their page; only {{unique_quotes}} of those exist currently.
+{| class="wikitable limitwidth-1024"
+! style="width:50%" |Japanese
+! style="width:50%" |English
+{%- for level in levels[:-1] %}
+{%- if loop.changed(level.stage) %}
+|-
+! colspan="2" |{{level.stage[0]}} (<span lang="ja">{{level.stage[1]}}</span>)
+{%- endif %}
+|-
+! colspan="2" style="text-align:left" |{{level.icon}} {{level.number}}. {{level.theme[0]}} (<span lang="ja">{{level.theme[1]}}</span>)
+{%- for quote in level.quotes %}
+|-
+| lang="ja" |{{quote.jp}}
+|{{quote.en}}
+{%- endfor %}
+{%- endfor %}
+|}
+{{'{{'}}WikiNavbox{{'}}'}}
+[[Category:Character upgrades]]

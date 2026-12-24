@@ -804,3 +804,16 @@ def load_tactical_relay_data(path):
         #The game's own texts, to tell which translations are of an earlier season's
         etc_localization =  load_generic(path, 'LocalizeEtcExcelTable.json', key='Key'),
     )
+
+
+BlueArchiveEngraveData = collections.namedtuple(
+    'BlueArchiveEngraveData',
+    ['missions', 'open_condition']
+)
+
+def load_engrave_data(path):
+    return BlueArchiveEngraveData(
+        #The achievements of unlocking levels, whoever the student
+        missions =          load_file_grouped(path, 'MissionExcelTable.json', 'CompleteConditionType')['Achieve_EngraveLevelUpCount'],
+        open_condition =    load_generic(path, 'OpenConditionExcelTable.json', key='OpenConditionContentType'),
+    )
