@@ -19,7 +19,7 @@ BlueArchiveData = collections.namedtuple(
     'recipes', 'recipes_ingredients', 
     'favor_levels', 'favor_rewards', 
     'memory_lobby', 'scenario_modes', 'etc_localization', 'localization', 
-    'character_dialog','character_dialog_event','character_dialog_aux','character_dialog_subtitle','character_dialog_battlepass','character_voice','character_voice_subtitle',
+    'character_dialog','character_dialog_event','character_dialog_aux','character_dialog_subtitle','character_dialog_battlepass','character_voice','character_voice_subtitle','voice_mail','voice_mail_content','voice_mail_aux',
     'levelskill','logiceffectdata','logic_effects_npc',
     'guide_mission','guide_mission_season','localize_code',
     'furniture', 'furniture_group', 'furniture_template', 'furniture_template_element', 'cafe_interaction', 
@@ -97,11 +97,14 @@ def load_data(path_primary, path_secondary, path_translation):
         localization=               load_combined_localization(path_primary, path_secondary, path_translation, 'LocalizeExcelTable.json'),
         character_dialog=           load_character_dialog(path_primary, path_secondary, 'CharacterDialogExcelTable.json'),
         character_dialog_event=     load_character_dialog(path_primary, path_secondary, 'CharacterDialogEventExcelTable.json', match_id='OriginalCharacterId'),
-        character_dialog_aux=       load_character_dialog_aux(path_translation),
+        character_dialog_aux=       load_character_dialog_aux(path_translation, 'dialog'),
         character_dialog_subtitle=  load_character_subtitle(path_primary, path_secondary, 'CharacterDialogSubtitleExcelTable.json', match_id='CharacterId'),
         character_dialog_battlepass=load_character_dialog(path_primary, path_secondary, 'CharacterDialogBattlePassExcelTable.json', match_id='OriginalCharacterId'),
         character_voice=            load_file_grouped(path_primary, 'CharacterVoiceExcelTable.json', key='CharacterVoiceGroupId'),
         character_voice_subtitle=   load_character_subtitle(path_primary, path_secondary, 'CharacterVoiceSubtitleExcelTable.json', match_id='CharacterVoiceGroupId'),
+        voice_mail =                load_file_grouped(path_primary, 'VoiceMailExcelTable.json', key='CharacterId'),
+        voice_mail_content =        load_character_subtitle(path_primary, path_secondary, 'VoiceMailContentExcelTable.json', match_id='VoiceMailId', line_id='GroupId'),
+        voice_mail_aux =            load_character_dialog_aux(path_translation, 'voice_mail'),
         levelskill =                load_levelskill(path_primary),
         logiceffectdata =           load_skill_logiceffectdata(path_primary),
         logic_effects_npc =         load_logic_effects(path_primary, 'LogicEffect_NPC.json'),
@@ -421,7 +424,7 @@ def load_character_dialog(path_primary, path_secondary, filename, match_id = 'Ch
     return data
 
 
-def load_character_subtitle(path_primary, path_secondary, filename, match_id = 'CharacterId'):
+def load_character_subtitle(path_primary, path_secondary, filename, match_id = 'CharacterId', line_id = 'LocalizeCVGroup'):
     ds = {}
     data = []
 
@@ -429,13 +432,13 @@ def load_character_subtitle(path_primary, path_secondary, filename, match_id = '
     data_secondary = load_generic(path_secondary, filename, key=None)
 
     for line in data_secondary:
-        ds[(line[match_id], line['LocalizeCVGroup'])] = line
+        ds[(line[match_id], line[line_id])] = line
 
     for line in data_primary:
         try:
             line['LocalizeJP'] = line_cleanup(line['LocalizeJP'])
 
-            if (line[match_id], line['LocalizeCVGroup']) in ds: line['LocalizeEN'] = line_cleanup(ds[(line[match_id], line['LocalizeCVGroup'])]['LocalizeEN'])
+            if (line[match_id], line[line_id]) in ds: line['LocalizeEN'] = line_cleanup(ds[(line[match_id], line[line_id])]['LocalizeEN'])
             elif 'LocalizeEN' not in line: line['LocalizeEN'] = ''
 
         except KeyError:
@@ -446,14 +449,14 @@ def load_character_subtitle(path_primary, path_secondary, filename, match_id = '
     return data
 
 
-def load_character_dialog_aux(path_translation) -> dict[int, dict[str, dict]]:
-    """Text the published wiki audio pages show for character dialog in place of the game data's, by CharacterId and lowercased clip path. dialog_scrape.py writes it."""
+def load_character_dialog_aux(path_translation, prefix) -> dict[int, dict[str, dict]]:
+    """Text the published wiki pages show for character dialog ('dialog') or MomoCalls ('voice_mail') in place of the game data's, by CharacterId and lowercased clip path. dialog_scrape.py writes it."""
     data = {}
     path = os.path.join(path_translation, 'audio')
     if not os.path.isdir(path): return data
 
     for file in os.listdir(path):
-        if not file.startswith('dialog_') or not file.endswith('.json'): continue
+        if not file.startswith(f'{prefix}_') or not file.endswith('.json'): continue
         with open(os.path.join(path, file), encoding="utf8") as f:
             for line in orjson.loads(f.read())['DataList']:
                 data.setdefault(line['CharacterId'], {})[line['Path'].lower()] = line

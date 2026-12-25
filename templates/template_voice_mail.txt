@@ -1,0 +1,27 @@
+{% raw %}{{CharacterTopNav}}{{#seo:{% endraw %}
+    |title={{character.wiki_name}} MomoCalls
+    |title_mode=append
+    |keywords={{character.wiki_name}},MomoCall,voice message,voicemail,ingame,dialogue,audio,Blue Archive,モモコール
+    |description=All MomoCall voice messages from {{character.wiki_name}}
+    |image = {{character.wiki_name}}.png
+    |image_alt = {{character.wiki_name}} MomoCalls
+{% raw -%}
+}}{{info|text=Some of the messages listed on this page may contain story spoilers.}}
+{| class="wikitable limitwidth-1280"
+! rowspan="2" |Name
+! rowspan="2" |
+! colspan="2" |Transcription
+|-
+! style="min-width:240px;width:40%" |Japanese
+! style="min-width:240px;width:40%" |English
+{%- endraw %}
+{% for line in lines -%}
+|- style="vertical-align:top"
+| {{line.wikitext_voice_title}}{% if line.unlock_favor_rank %}<br>{{'{{'}}RequiredAffection|{{line.unlock_favor_rank}}{{'}}'}}{% endif %}
+| {{line.wikitext_voice_clips}}
+| lang="ja" | {{line.wiki_localization_jp|html}}
+| {{line.wiki_localization_en|html}}
+{% endfor -%}
+|}
+<references group="note"/>
+[[Category:MomoCall audio]]

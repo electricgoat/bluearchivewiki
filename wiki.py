@@ -266,7 +266,7 @@ def purge(titles, forcelinkupdate = False):
 
 def update_template(page_name, template_names, wikitext):
     """Replaces every instance of the templates, paired by order with the generated ones.
-    A template the page lacks is added after the template it directly follows in the generated page"""
+    A template the page lacks is added after the template, or else the line, it directly follows in the generated page"""
     assert site is not None
 
     text = site('parse', page=page_name, prop='wikitext')
@@ -280,10 +280,13 @@ def update_template(page_name, template_names, wikitext):
         new = [template for template in templates_new if template.name.strip() == template_name]
         if not old and len(new) == 1:
             start = new[0].span[0]
-            previous = [template for template in templates_new if template.span[1] == len(wikitext[:start].rstrip())]
-            anchor = [template for template in templates_old if previous and template.name.strip() == previous[0].name.strip()]
+            before = wikitext[:start].rstrip()
+            line = before.split('\n')[-1]
+            previous = [template.name.strip() for template in templates_new if template.span[1] == len(before)]
+            if previous: anchor = [template.span[1] for template in templates_old if template.name.strip() == previous[0]]
+            else: anchor = [match.end() for match in re.finditer(f'^{re.escape(line)}$', page, re.MULTILINE) if line]
             if len(anchor) == 1:
-                replacements.append(((anchor[0].span[1], anchor[0].span[1]), wikitext[previous[0].span[1]:start] + str(new[0])))
+                replacements.append(((anchor[0], anchor[0]), wikitext[len(before):start] + str(new[0])))
                 updated.append(template_name)
                 continue
         if not new or len(old) != len(new):

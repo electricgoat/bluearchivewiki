@@ -271,6 +271,12 @@ def voice_subtitles(voice_group_id:int) -> dict[str, dict]:
     return {path: subtitles[voice['LocalizeCVGroup']] for path, voice in voices.items() if voice['LocalizeCVGroup'] in subtitles}
 
 
+@functools.cache
+def voice_mail_paths() -> set[str]:
+    """The clips of the MomoCall messages, lowercased - those are listed on pages of their own, see voice_mail.py."""
+    return {path.lower() for x in data.voice_mail_content for path in data.voice[hashkey(x['VoiceId'])]['Path']}
+
+
 def list_character_variants(character):
     global data
     global force_variant_link, block_variant_link
@@ -472,7 +478,7 @@ def collect_page(character:Character) -> AudioPage|None:
 
 
     # Every clip in the character's own directory
-    candidate_files = [x for x in scan_audio_dir(files_scandir).values() if Clip.code_of(x) not in other_voices]
+    candidate_files = [x for x in scan_audio_dir(files_scandir).values() if Clip.code_of(x) not in other_voices and x.lower() not in voice_mail_paths()]
     for voice_group in force_voice_group_link.get(character.id, []):
         for voice_line in data.character_voice[voice_group]:
             for path in voice_line['Path']:
@@ -512,11 +518,8 @@ def collect_page(character:Character) -> AudioPage|None:
     return page
 
 
-def apply_dialog_aux(character:Character, lines:list[Dialog]):
-    """Show the text translation/audio has for the character's lines in place of the game data's - see dialog_scrape.py."""
-    global data
-
-    aux = data.character_dialog_aux.get(character.id, {})
+def apply_dialog_aux(lines:list[Dialog], aux:dict):
+    """Show the text translation/audio has for a character's lines in place of the game data's - see dialog_scrape.py."""
     for line in lines:
         record = aux.get(line.aux_key)
         if record is not None: line.aux_jp, line.aux_en = record.get('LocalizeJP'), record.get('LocalizeEN')
@@ -529,11 +532,11 @@ def apply_dialog_aux(character:Character, lines:list[Dialog]):
 
 def export_character(character:Character, template):
     """Build one character's audio page, upload its clips and publish the page."""
-    global args
+    global args, data
 
     page = collect_page(character)
     if page is None: return
-    if not args['noaux']: apply_dialog_aux(character, page.all_lines)
+    if not args['noaux']: apply_dialog_aux(page.all_lines, data.character_dialog_aux.get(character.id, {}))
     clips = Dialog.clips_of(page.all_lines)
 
     #clips in the character's own directory that no line picked up
