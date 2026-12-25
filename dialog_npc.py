@@ -51,7 +51,7 @@ def generate_npc_scandir():
     }
     
     # Build file list from directory
-    scandir_path = os.path.join(args['data_audio'], 'Audio', 'VOC_JP', args['scandir'])
+    scandir_path = os.path.join(args['data_audio'], 'VOC_JP', args['scandir'])
     
     if not os.path.exists(scandir_path):
         print(f"ERROR: Directory not found: {scandir_path}")
@@ -59,7 +59,7 @@ def generate_npc_scandir():
 
     file_list = {
         x.split('.')[0]: {
-            'localpath': os.path.join('Audio/VOC_JP/', args['scandir'], x),
+            'localpath': os.path.join('VOC_JP', args['scandir'], x),
             'respath': f"Audio/VOC_JP/{args['scandir']}/{x.split('.')[0]}",  # Normalized with forward slashes
             'filename': x.split('.')[0],
             'voice_id': None,
@@ -232,7 +232,7 @@ def main():
 
     parser.add_argument('-data_primary',    metavar='DIR', default='../ba-data/jp',     help='Fullest (JP) game version data')
     parser.add_argument('-data_secondary',  metavar='DIR', default='../ba-data/global', help='Secondary (Global) version data to include localisation from')
-    parser.add_argument('-data_audio',      metavar='DIR', required=True, help='Audio files directory')
+    parser.add_argument('-data_audio',      metavar='DIR', required=True, help='Audio files directory, the Audio folder itself')
     parser.add_argument('-translation',     metavar='DIR', default='../bluearchivewiki/translation', help='Additional translations directory')
     parser.add_argument('-outdir',          metavar='DIR', default='out', help='Output directory')
     parser.add_argument('-character_id', type=int, required=True, metavar='ID', help='Id of a character to export')

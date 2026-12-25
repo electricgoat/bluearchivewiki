@@ -81,6 +81,11 @@ ignored_audio_files = [
 audio_dir_cache:dict[str, dict[str, str]] = {}
 
 
+def audio_file(path:str) -> str:
+    """The file of an extensionless game path, Audio/VOC_JP/..., in the Audio folder -data_audio gives."""
+    return os.path.join(args['data_audio'], path.removeprefix('Audio/') + AUDIO_EXTENSION)
+
+
 def scan_audio_dir(scandir:str) -> dict[str, str]:
     """Index one audio directory, keyed by lowercased filename with the extension stripped.
     
@@ -92,7 +97,7 @@ def scan_audio_dir(scandir:str) -> dict[str, str]:
     if scandir in audio_dir_cache: return audio_dir_cache[scandir]
 
     files:dict[str, str] = {}
-    fullpath = os.path.join(args['data_audio'], scandir)
+    fullpath = os.path.join(args['data_audio'], scandir.removeprefix('Audio/'))
 
     if not os.path.isdir(fullpath):
         print(f"WARNING - audio directory {fullpath} does not exist")
@@ -711,14 +716,14 @@ def process_files(character, dialog:Dialog, page_list:list):
         wikitext = f"[[Category:Character dialog]]\r\n[[Category:{character.wiki_name} dialog]]"#.replace("Seia_(Swimsuit)", "Seia_(Swimsuit)_GL").replace("Seia (Swimsuit)", "Seia (Swimsuit) GL")
 
         if clip.file is None:
-            print(f"Local file not found at {os.path.join(args['data_audio'], f'{clip.path}{AUDIO_EXTENSION}')}")
+            print(f"Local file not found at {audio_file(clip.path)}")
             continue
-        localfilename = clip.file + AUDIO_EXTENSION
+        localfilename = audio_file(clip.file)
 
         if wikiname in page_list:
             print(f"File:{clip.wiki_name}.ogg is already in known pages list")
             if args['force_upload']:
-                wiki.upload(os.path.join(args['data_audio'], localfilename),
+                wiki.upload(localfilename,
                     f"{clip.wiki_name}.ogg",
                     'Character dialog upload',
                     wikitext)
@@ -734,7 +739,7 @@ def process_files(character, dialog:Dialog, page_list:list):
             #no continue here because we will try and upload the new file on the chance it's data changed
 
         print (f"Uploading {localfilename} → {wikiname}")
-        wiki.upload(os.path.join(args['data_audio'], localfilename),
+        wiki.upload(localfilename,
                     wikiname,
                     'Character dialog upload',
                     wikitext)
@@ -748,13 +753,19 @@ def init_data():
     characters = build_characters(data)
 
 
+def audio_dir(path:str) -> str:
+    """The -data_audio argument. Anything but the Audio folder is refused, as pages would lose the lines found on disk."""
+    if not os.path.isdir(os.path.join(path, 'VOC_JP')): raise argparse.ArgumentTypeError(f"no VOC_JP folder in {path}, it has to be the Audio folder itself")
+    return path
+
+
 def argument_parser() -> argparse.ArgumentParser:
     """The arguments dialog.py and dialog_scrape.py share."""
     parser = argparse.ArgumentParser()
 
     parser.add_argument('-data_primary',    metavar='DIR', default='../ba-data/jp',     help='Fullest (JP) game version data')
     parser.add_argument('-data_secondary',  metavar='DIR', default='../ba-data/global', help='Secondary (Global) version data to include localisation from')
-    parser.add_argument('-data_audio',      metavar='DIR', required=True, help='Audio files directory')
+    parser.add_argument('-data_audio',      metavar='DIR', required=True, type=audio_dir, help='Audio files directory, the Audio folder itself')
     parser.add_argument('-translation',     metavar='DIR', default='../bluearchivewiki/translation', help='Additional translations directory')
     parser.add_argument('-character_id',    nargs="*", type=int, metavar='ID', help='Id(s) of a characters to export')
     parser.add_argument('-character_wikiname', nargs="*", type=str, metavar='Wikiname', help='Name(s) of a characters to export')

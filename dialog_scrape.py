@@ -9,7 +9,7 @@ An empty cell, or one saying what the game data says with other line breaks or s
 than once takes each cell from the first row that has one. Rows playing clips no line of the game data plays, rows laid out
 other than as name, clips, Japanese, English, and repeated rows saying something else are listed.
 
-python dialog_scrape.py -data_audio C:/blue_archive_data/datamine/blue_archive [-character_id ID ...] [-character_wikiname NAME ...] [-wiki LOGIN PASSWORD]
+python dialog_scrape.py -data_audio C:/blue_archive_data/datamine/blue_archive/Audio [-character_id ID ...] [-character_wikiname NAME ...] [-wiki LOGIN PASSWORD]
 """
 import os
 import re
