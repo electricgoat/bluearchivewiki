@@ -1,3 +1,4 @@
+from collections import defaultdict
 from dataclasses import replace
 import os
 import re
@@ -24,6 +25,7 @@ def generate():
     total_characters = 0
     total_momotalks = 0
     total_jims=0
+    characters_by_talk_count = defaultdict(list)
     memolobby_at_talk_no = [[],[],[],[],[],[],[],[],[],[],[]]
     # rank = 1
     # rental = 1
@@ -49,6 +51,7 @@ def generate():
 
         
         total_characters += 1
+        characters_by_talk_count[len(character.momotalk.levels)].append(character.wiki_name)
         #print (character.momotalk.levels)
         for reward in character.momotalk.levels:
             total_momotalks += 1
@@ -64,6 +67,9 @@ def generate():
     print(f"Total playable characters: {total_characters}")
     print(f"Total momotalks: {total_momotalks}")
     print(f"Total pyroxene rewards: {total_jims}")
+    print("Momotalks per character:")
+    for talk_count, names in sorted(characters_by_talk_count.items()):
+        print(f"{str(talk_count).rjust(3)} - {len(names)} characters: {', '.join(names)}")
     print(f"Memolobbies unlock after talk no:")
     for i in range(1,11):
         print(f"{str(i).rjust(3)} - {len(memolobby_at_talk_no[i])} characters: {', '.join(memolobby_at_talk_no[i])}")
