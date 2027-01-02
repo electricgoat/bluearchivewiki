@@ -14,6 +14,10 @@ def damage_type_sort_order(type):
 def armor_type_sort_order(type):
     return (ARMOR_TYPE_ORDER.index(type) if type in ARMOR_TYPE_ORDER else len(ARMOR_TYPE_ORDER), type)
 
+# Case insensitive, numbers by value: clip_2 before clip_10
+def filename_sort_order(filename:str):
+    return [int(x) if x.isdigit() else x for x in re.split(r'(\d+)', filename.lower())]
+
 
 def colorize(text:str):
     if len(text):

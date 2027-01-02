@@ -7,6 +7,7 @@ from jinja2 import Environment, FileSystemLoader
 
 from data import load_data, load_scenario_data
 from classes.Dialog import Dialog
+from shared.functions import filename_sort_order
 import wiki
 
 
@@ -71,7 +72,7 @@ def generate_npc_scandir():
             'localize_en': '',
             'dialog_category': None,
         }
-        for x in os.listdir(scandir_path)
+        for x in sorted(os.listdir(scandir_path), key=filename_sort_order)
     }
     
     for name, file in file_list.items():

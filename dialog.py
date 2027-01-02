@@ -11,7 +11,7 @@ from jinja2 import Environment, FileSystemLoader
 from data import load_data, load_scenario_data
 from classes.Character import Character
 from classes.Dialog import Dialog, Clip
-from shared.functions import hashkey
+from shared.functions import hashkey, filename_sort_order
 from shared.standard_dictionaries import build_characters
 import wiki
 
@@ -51,12 +51,18 @@ force_voice_group_link = {
     26007 : [36001], #Ayane (Swimsuit) : summon SM017601
 }
 
+# Directly appends an audio directory, for clips of an NPC version that are not in any voicegroup
+force_audio_dir_link = {
+    10016 : ['JP_NP0268'], #Midori : Carrier lobby, main story battle
+    13011 : ['JP_NP0267'], #Momoi : Carrier lobby, main story battle
+}
+
 # Shun (Swimsuit) has separate voicepacks depending on combat style; internally combat styles are two mostly-separate characters
 combat_styles = [
     {10143 : 'CH0355', 10144 : 'NP0288'}, #Shun (Swimsuit), Shun (Swimsuit) Kid
 ]
 
-# Clips found in a character's audio directory, or in a voicegroup force_voice_group_link adds, are listed by type: the words their filenames start with past the character code,
+# Clips found in a character's audio directory, or in a voicegroup or directory the links above add, are listed by type: the words their filenames start with past the character code,
 # matched case insensitively; clip goes to the first type it matches, unless a dialog line plays it; a clip of no type goes to the Unreferenced table.
 STANDARD_LINE_TYPES = [ #the Tactics and growth table
             'Formation', 'Formchange', 'Tactic', 'Battle', 'CommonSkill', 'CommonTSASkill', 'InteractionTSA', 'ExSkill', 'Summon', 'Growup', 'Relationship']
@@ -68,7 +74,7 @@ EVENT_LINE_TABLES = {
     'Dice Race':     ['DiceRace'],
     'Versus':        ['Versus'],
     'Concentration': ['Concentration'],
-    'Main Story':    ['R89_MainScenario_Battle'], #Himari (Battle) main story battle clips
+    'Main Story':    ['R89_MainScenario_Battle'], #main story battle clips of Himari (Battle), Momoi and Midori
 }
 
 AUDIO_EXTENSION = '.ogg'
@@ -102,7 +108,7 @@ def scan_audio_dir(scandir:str) -> dict[str, str]:
     if not os.path.isdir(fullpath):
         print(f"WARNING - audio directory {fullpath} does not exist")
     else:
-        for filename in sorted(os.listdir(fullpath), key=lambda x: (x.lower(), x)): #case insensitive, so the two spellings of a clip sort together
+        for filename in sorted(os.listdir(fullpath), key=lambda x: (filename_sort_order(x), x)): #case insensitive, so the two spellings of a clip sort together
             basename, extension = os.path.splitext(filename)
             if extension.lower() != AUDIO_EXTENSION: continue
 
@@ -273,6 +279,16 @@ def janken_dialog_by_voice_id() -> dict[int, dict]:
 def tank_dialog_by_voice_id() -> dict[int, dict]:
     """Tank racing minigame lines by the voice they play; where several rows play one voice, the first."""
     return {x['VoiceClip']: x for x in reversed(data.minigame_tank_voice)}
+
+
+@functools.cache
+def carrier_dialog_by_voice_id() -> dict[int, dict]:
+    """Speech bubbles of the Carrier lobby (event 854) by the voice they play, with the text of the rows continuing them."""
+    bubbles = {}
+    for row in data.character_dialog_emoji:
+        if str(row['GroupId']).startswith('854'): bubbles.setdefault(row['GroupId'], []).append(row) #the other groups are other scenes and tests
+    return {rows[0]['VoiceId'][0]: {field: Dialog.join_localization(*[x[field] for x in rows]) for field in ('LocalizeJP', 'LocalizeEN')}
+            for rows in bubbles.values() if rows[0]['VoiceId']}
 
 
 @functools.cache
@@ -497,6 +513,8 @@ def collect_page(character:Character) -> AudioPage|None:
                 resolved = resolve_audio_path(path)
                 if resolved is None: print(f"WARNING - voice group {voice_group} file {path} is missing from the audio directory")
                 elif resolved not in candidate_files: candidate_files.append(resolved)
+    for audio_dir in force_audio_dir_link.get(character.id, []):
+        candidate_files += scan_audio_dir(f'Audio/VOC_JP/{audio_dir}').values()
 
     # A clip backing a line that was already emitted is not a candidate for another section 
     used_paths = Dialog.paths_of(normal_lines + memorial_lines + event_lines)
@@ -630,7 +648,7 @@ def get_standard_lines(character, files, dialog_category, maindir=None) -> list[
         voice_id = voice_by_path().get(file.lower(), {}).get('Id')
         if voice_id and voice_id in first_voice_ids('character_dialog'): continue #listed with the character's dialog
 
-        # The game's subtitles for the clip, else the text of the operator line, card game dialog, Janken speech bubble or tank racing line playing it, else that of an event line borrowing it
+        # The game's subtitles for the clip, else the text of the operator line, card game dialog, Janken speech bubble, tank racing line or Carrier lobby bubble playing it, else that of an event line borrowing it
         subtitle = subtitles.get(file.lower(), {})
         localize_jp, localize_en = subtitle.get('LocalizeJP') or '', subtitle.get('LocalizeEN') or ''
 
@@ -651,6 +669,10 @@ def get_standard_lines(character, files, dialog_category, maindir=None) -> list[
         tank_dialog = tank_dialog_by_voice_id().get(voice_id) if voice_id else None
         if tank_dialog is not None:
             localize_jp, localize_en = localize_jp or tank_dialog['SubtitleLocalizeJP'], localize_en or tank_dialog['SubtitleLocalizeEN']
+
+        carrier_dialog = carrier_dialog_by_voice_id().get(voice_id) if voice_id else None
+        if carrier_dialog is not None:
+            localize_jp, localize_en = localize_jp or carrier_dialog['LocalizeJP'], localize_en or carrier_dialog['LocalizeEN']
 
         if not localize_jp or not localize_en:
             event_line = event_clip_line(character, file)

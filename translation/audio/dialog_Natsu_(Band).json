@@ -1,0 +1,32 @@
+{
+    "DataList": [
+        {
+            "CharacterId": 10120,
+            "DialogCategory": "Minigame",
+            "VoiceClip": "Natsu_(Band)_Minigame_Awesome",
+            "Path": "Audio/VOC_JP/JP_CH0221/ch0221_minigame_awesome",
+            "LocalizeJP": "私たちにとっては小さな一歩だが、バンド界にとっては……偉大な一歩だ。"
+        },
+        {
+            "CharacterId": 10120,
+            "DialogCategory": "Minigame",
+            "VoiceClip": "Natsu_(Band)_Minigame_Daily_End",
+            "Path": "Audio/VOC_JP/JP_CH0221/ch0221_minigame_daily_end",
+            "LocalizeJP": "ふふ……今日も燃え尽きたぜ……。真っ白にな……。"
+        },
+        {
+            "CharacterId": 10120,
+            "DialogCategory": "Minigame",
+            "VoiceClip": "Natsu_(Band)_Minigame_Failed",
+            "Path": "Audio/VOC_JP/JP_CH0221/ch0221_minigame_failed",
+            "LocalizeJP": "これは違う……！私たちが望んだ結果は……こんなものじゃない！"
+        },
+        {
+            "CharacterId": 10120,
+            "DialogCategory": "Minigame",
+            "VoiceClip": "Natsu_(Band)_Minigame_Success",
+            "Path": "Audio/VOC_JP/JP_CH0221/ch0221_minigame_success",
+            "LocalizeJP": "レシピ通りに結果は出るもの。"
+        }
+    ]
+}
