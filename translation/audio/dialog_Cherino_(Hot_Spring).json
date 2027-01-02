@@ -42,6 +42,13 @@
         },
         {
             "CharacterId": 20009,
+            "DialogCategory": "Minigame",
+            "VoiceClip": "Cherino_(Hot_Spring)_Minigame_WinTurnSpecial_2",
+            "Path": "Audio/VOC_JP/JP_CH0164/ch0164_minigame_winturnspecial_2",
+            "LocalizeEN": "That's worthy of a special medal!"
+        },
+        {
+            "CharacterId": 20009,
             "DialogCategory": "Formation",
             "VoiceClip": "Cherino_(Hot_Spring)_Formation_In_1",
             "Path": "Audio/VOC_JP/JP_CH0164/ch0164_formation_in_1",

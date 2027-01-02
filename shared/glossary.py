@@ -95,7 +95,7 @@ OOPARTS = {
 CLIP_TITLE_WORDS = [
     'a', 'Act', 'Awesome',
     'b', 'Battle', 'Birthday', 'Birthday1', 'Birthday2', 'Box', 'BoxShop', 'Buffed', 'BuffSelf', 'Buy',
-    'Cafe', 'CardGame', 'Cardpickup', 'CardShop', 'Carrier', 'ClueSearch', 'Collection', 'CommonSkill', 'CommonTSASkill', 'Complete', 'Completion', 'Concentration', 'Cooking', 'CookingShop', 'Covered',
+    'Cafe', 'CardGame', 'Cardpickup', 'CardShop', 'Carrier', 'ClueSearch', 'Collection', 'Combo', 'CommonSkill', 'CommonTSASkill', 'Complete', 'Completion', 'Concentration', 'Cooking', 'CookingShop', 'Covered',
     'Daily', 'Damage', 'Day', 'Death', 'Defeat', 'Defense', 'DiceRace', 'DrawTurn',
     'End', 'Enter', 'Entrance', 'EventLobby', 'EventLocation', 'EventLogin', 'EventMission', 'EventShop', 'EventTreasure', 'ExSkill', 'ExSkill1', 'ExSkill2', 'ExWeapon',
     'Facility', 'Fail', 'Failed', 'Find', 'Formation', 'Formchange',

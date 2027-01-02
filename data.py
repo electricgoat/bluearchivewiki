@@ -32,7 +32,7 @@ BlueArchiveData = collections.namedtuple(
     'minigame_roadpuzzle_info', 'minigame_roadpuzzle_railtile', 'minigame_roadpuzzle_map', 'minigame_roadpuzzle_roadround', 'minigame_roadpuzzle_reward',
     'minigame_ccg_card', 'minigame_ccg_character', 'minigame_ccg_enemy', 'minigame_ccg_info', 'minigame_ccg_reward_card', 'minigame_ccg_reward_card_rate', 'minigame_ccg_reward_item', 'minigame_ccg_skill', 'minigame_ccg_open_dialog',
     'minigame_janken_info', 'minigame_janken_stage', 'minigame_janken_character', 'minigame_janken_character_ai', 'minigame_janken_character_skill', 'minigame_janken_equipment', 'minigame_janken_fixed_echelon', 'minigame_janken_reward_score', 'minigame_janken_reward_score_item', 'minigame_janken_voice',
-    'minigame_tank_stage', 'minigame_tank_character', 'minigame_tank_level',
+    'minigame_tank_stage', 'minigame_tank_character', 'minigame_tank_level', 'minigame_tank_voice',
     'ground', 'ground_module_reward',
     'gacha_elements', 'gacha_elements_recursive', 'gacha_groups',
     'strategymaps','goods', 'stages',
@@ -194,10 +194,11 @@ def load_data(path_primary, path_secondary, path_translation):
         minigame_janken_fixed_echelon = load_file_grouped(path_primary, 'MinigameJankenFixedEchelonSetExcelTable.json', key='FixedEchelonID'),
         minigame_janken_reward_score = load_generic(path_primary, 'MinigameJankenRewardScoreExcelTable.json', key='EventContentId'),
         minigame_janken_reward_score_item = load_generic(path_primary, 'MinigameJankenRewardScoreItemExcelTable.json', key='Id'),
-        minigame_janken_voice =     load_generic(path_primary, 'MinigameJankenVoiceExcelTable.json', key='Id'),
+        minigame_janken_voice =     load_character_subtitle(path_primary, path_secondary, 'MinigameJankenVoiceExcelTable.json', match_id='CharacterId', line_id='Id'),
         minigame_tank_stage =       load_file_grouped(path_primary, 'MiniGameTankStageExcelTable.json', key='EventContentId'),
         minigame_tank_character =   load_file_grouped(path_primary, 'MiniGameTankCharacterExcelTable.json', key='EventContentId'),
         minigame_tank_level =       load_file_grouped(path_primary, 'MiniGameTankLevelExcelTable.json', key='EventContentId'),
+        minigame_tank_voice =       load_character_subtitle(path_primary, path_secondary, 'MiniGameTankVoiceExcelTable.json', match_id='CharacterGroupId', line_id='UniqueId', text_field='SubtitleLocalize'),
         ground =                    load_generic(path_primary, 'GroundExcelTable.json'),
         ground_module_reward =      load_file_grouped(path_primary, 'GroundModuleRewardExcelTable.json', 'GroupId'),
         gacha_elements=             load_file_grouped(path_primary, 'GachaElementExcelTable.json', 'GachaGroupID'),
@@ -424,7 +425,8 @@ def load_character_dialog(path_primary, path_secondary, filename, match_id = 'Ch
     return data
 
 
-def load_character_subtitle(path_primary, path_secondary, filename, match_id = 'CharacterId', line_id = 'LocalizeCVGroup'):
+def load_character_subtitle(path_primary, path_secondary, filename, match_id = 'CharacterId', line_id = 'LocalizeCVGroup', text_field = 'Localize'):
+    text_jp, text_en = f'{text_field}JP', f'{text_field}EN'
     ds = {}
     data = []
 
@@ -436,13 +438,13 @@ def load_character_subtitle(path_primary, path_secondary, filename, match_id = '
 
     for line in data_primary:
         try:
-            line['LocalizeJP'] = line_cleanup(line['LocalizeJP'])
+            line[text_jp] = line_cleanup(line[text_jp])
 
-            if (line[match_id], line[line_id]) in ds: line['LocalizeEN'] = line_cleanup(ds[(line[match_id], line[line_id])]['LocalizeEN'])
-            elif 'LocalizeEN' not in line: line['LocalizeEN'] = ''
+            if (line[match_id], line[line_id]) in ds: line[text_en] = line_cleanup(ds[(line[match_id], line[line_id])][text_en])
+            elif text_en not in line: line[text_en] = ''
 
         except KeyError:
-            line['LocalizeEN'] = ''
+            line[text_en] = ''
 
         data.append(line)
 

@@ -264,6 +264,18 @@ def ccg_dialog_by_voice_id() -> dict[int, dict]:
 
 
 @functools.cache
+def janken_dialog_by_voice_id() -> dict[int, dict]:
+    """Janken minigame speech bubbles by the voice they play; where several rows play one voice, the first."""
+    return {x['VoiceId']: x for x in reversed(data.minigame_janken_voice)}
+
+
+@functools.cache
+def tank_dialog_by_voice_id() -> dict[int, dict]:
+    """Tank racing minigame lines by the voice they play; where several rows play one voice, the first."""
+    return {x['VoiceClip']: x for x in reversed(data.minigame_tank_voice)}
+
+
+@functools.cache
 def voice_subtitles(voice_group_id:int) -> dict[str, dict]:
     """The subtitle of each clip of a character voice group that has one, keyed by lowercased path."""
     subtitles = {x['LocalizeCVGroup']: x for x in data.character_voice_subtitle if x['CharacterVoiceGroupId'] == voice_group_id}
@@ -618,7 +630,7 @@ def get_standard_lines(character, files, dialog_category, maindir=None) -> list[
         voice_id = voice_by_path().get(file.lower(), {}).get('Id')
         if voice_id and voice_id in first_voice_ids('character_dialog'): continue #listed with the character's dialog
 
-        # The game's subtitles for the clip, else the text of the operator line or card game dialog playing it, else that of an event line borrowing it
+        # The game's subtitles for the clip, else the text of the operator line, card game dialog, Janken speech bubble or tank racing line playing it, else that of an event line borrowing it
         subtitle = subtitles.get(file.lower(), {})
         localize_jp, localize_en = subtitle.get('LocalizeJP') or '', subtitle.get('LocalizeEN') or ''
 
@@ -631,6 +643,14 @@ def get_standard_lines(character, files, dialog_category, maindir=None) -> list[
         if card_game_dialog is not None and card_game_dialog['Dialog'] in data.localization:
             text = data.localization[card_game_dialog['Dialog']]
             localize_jp, localize_en = localize_jp or text.get('Jp') or '', localize_en or text.get('En') or ''
+
+        janken_dialog = janken_dialog_by_voice_id().get(voice_id) if voice_id else None
+        if janken_dialog is not None:
+            localize_jp, localize_en = localize_jp or janken_dialog['LocalizeJP'], localize_en or janken_dialog['LocalizeEN']
+
+        tank_dialog = tank_dialog_by_voice_id().get(voice_id) if voice_id else None
+        if tank_dialog is not None:
+            localize_jp, localize_en = localize_jp or tank_dialog['SubtitleLocalizeJP'], localize_en or tank_dialog['SubtitleLocalizeEN']
 
         if not localize_jp or not localize_en:
             event_line = event_clip_line(character, file)
