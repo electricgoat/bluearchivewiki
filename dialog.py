@@ -72,9 +72,25 @@ EVENT_LINE_TABLES = {
     'Extra event':   ['EventLogin', 'EventLobby', 'EventLocation', 'EventMission', 'EventShop', 'CardShop', 'Minigame', 'Carrier'],
     'CCG':           ['Cardgame_Act'],
     'Dice Race':     ['DiceRace'],
-    'Versus':        ['Versus'],
     'Concentration': ['Concentration'],
-    'Main Story':    ['R89_MainScenario_Battle'], #main story battle clips of Himari (Battle), Momoi and Midori
+    'Main Story':    ['R89_MainScenario_Battle', 'Versus'], #main story battle clips of Himari (Battle), Momoi and Midori; Volume 5 duels of Kikyou, Yukari and Nagusa
+}
+
+# Captions of main story cutscene clips; referenced only in the cutscene files
+timeline_captions = {
+    'ch0225_versus_1':  'Timeline_Rakshir_Part1_OP_001', #Volume 5 Chapter 1 Episode 12
+    'ch0225_versus_2':  'Timeline_Rakshir_Part1_OP_002',
+    'ch0161_versus_3':  'Timeline_Rakshir_Part1_OP_003',
+    'ch0225_versus_4':  'Timeline_Rakshir_Part1_OP_004',
+    'ch0225_versus_6':  'ScCutScene_52000_01_01_Original_001', #Volume 5 Chapter 2 Episode 27
+    'ch0225_versus_7':  'ScCutScene_52000_01_01_Original_002',
+    'ch0225_versus_9':  'ScCutScene_52000_01_01_Original_003',
+    'ch0225_versus_8':  'ScCutScene_52000_01_01_Original_004',
+    'ch0222_versus_1':  'ScCutScene_52000_01_01_Original_005',
+    'ch0225_versus_10': 'ScCutScene_52000_01_01_Original_006',
+    'ch0222_versus_2':  'ScCutScene_52000_01_01_Original_007',
+    'ch0222_versus_3':  'ScCutScene_52000_01_01_Original_008',
+    'ch0222_versus_4':  'ScCutScene_52000_01_01_Original_009',
 }
 
 AUDIO_EXTENSION = '.ogg'
@@ -648,7 +664,7 @@ def get_standard_lines(character, files, dialog_category, maindir=None) -> list[
         voice_id = voice_by_path().get(file.lower(), {}).get('Id')
         if voice_id and voice_id in first_voice_ids('character_dialog'): continue #listed with the character's dialog
 
-        # The game's subtitles for the clip, else the text of the operator line, card game dialog, Janken speech bubble, tank racing line or Carrier lobby bubble playing it, else that of an event line borrowing it
+        # The game's subtitles for the clip, else the text of the operator line, card game dialog, Janken speech bubble, tank racing line or Carrier lobby bubble playing it, or its cutscene caption, else that of an event line borrowing it
         subtitle = subtitles.get(file.lower(), {})
         localize_jp, localize_en = subtitle.get('LocalizeJP') or '', subtitle.get('LocalizeEN') or ''
 
@@ -673,6 +689,11 @@ def get_standard_lines(character, files, dialog_category, maindir=None) -> list[
         carrier_dialog = carrier_dialog_by_voice_id().get(voice_id) if voice_id else None
         if carrier_dialog is not None:
             localize_jp, localize_en = localize_jp or carrier_dialog['LocalizeJP'], localize_en or carrier_dialog['LocalizeEN']
+
+        caption = timeline_captions.get(file.rsplit('/', 1)[-1].lower())
+        if caption is not None and hashkey(caption) in data.localization:
+            text = data.localization[hashkey(caption)]
+            localize_jp, localize_en = localize_jp or text.get('Jp') or '', localize_en or text.get('En') or ''
 
         if not localize_jp or not localize_en:
             event_line = event_clip_line(character, file)
